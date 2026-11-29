@@ -2,6 +2,8 @@
 
 https://ruta-ai-master.ai.studio
 
+[/files/6b0c3e530c8dc170c0f7f7ce/share]
+
 **Find your direction. Prove your potential.**  
 *Don't just plan your career. Experience it.*
 
