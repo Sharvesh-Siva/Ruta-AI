@@ -1,0 +1,489 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwnerVerified(uid) {
+      return isSignedIn()
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isBoundedList(val, maxLen) {
+      return val is list && val.size() <= maxLen;
+    }
+
+    function isValidCareerId(val) {
+      return val in ['embedded-systems', 'software-engineer', 'data-analyst'];
+    }
+
+    // Entity Validators
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'targetCareer', 'weeklyHours', 'budgetTier',
+          'onboardingComplete', 'aiConsentAccepted', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'educationStage', 'targetCareer',
+          'weeklyHours', 'timelineWeeks', 'budgetTier', 'equipment',
+          'interests', 'selfReportedSkills', 'projectExperience',
+          'onboardingComplete', 'aiConsentAccepted', 'passportVisibility',
+          'createdAt', 'updatedAt'
+        ])
+        && data.uid == request.auth.uid
+        && isValidId(data.uid)
+        && data.targetCareer in ['embedded-systems', 'software-engineer', 'data-analyst', 'undecided']
+        && data.weeklyHours is number && data.weeklyHours >= 1 && data.weeklyHours <= 80
+        && data.budgetTier in ['zero', 'low', 'moderate']
+        && data.onboardingComplete is bool
+        && data.aiConsentAccepted is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('displayName' in data) || isBoundedString(data.displayName, 0, 100))
+        && (!('educationStage' in data) || isBoundedString(data.educationStage, 0, 120))
+        && (!('timelineWeeks' in data) || (data.timelineWeeks is number && data.timelineWeeks >= 1 && data.timelineWeeks <= 104))
+        && (!('equipment' in data) || isBoundedList(data.equipment, 25))
+        && (!('interests' in data) || isBoundedList(data.interests, 20))
+        && (!('selfReportedSkills' in data) || isBoundedList(data.selfReportedSkills, 30))
+        && (!('projectExperience' in data) || isBoundedString(data.projectExperience, 0, 800))
+        && (!('passportVisibility' in data) || data.passportVisibility in ['private', 'summary-export']);
+    }
+
+    function isValidCareerTrial(data) {
+      return data.keys().hasAll([
+          'trialId', 'uid', 'careerId', 'responseText', 'hintsUsed',
+          'deterministicScore', 'evaluationMode', 'attemptCount',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'trialId', 'uid', 'careerId', 'responseText', 'hintsUsed',
+          'deterministicScore', 'evaluationMode', 'evaluatorOutput',
+          'reflection', 'attemptCount', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.trialId)
+        && data.uid == request.auth.uid
+        && isValidCareerId(data.careerId)
+        && isBoundedString(data.responseText, 1, 8000)
+        && data.hintsUsed is number && data.hintsUsed >= 0 && data.hintsUsed <= 20
+        && data.deterministicScore is number && data.deterministicScore >= 0 && data.deterministicScore <= 100
+        && data.evaluationMode in ['ai', 'fallback']
+        && data.attemptCount is number && data.attemptCount >= 1 && data.attemptCount <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('evaluatorOutput' in data) || data.evaluatorOutput is map)
+        && (!('reflection' in data) || data.reflection is map);
+    }
+
+    function isValidAssessment(data) {
+      return data.keys().hasAll([
+          'assessmentId', 'uid', 'simulationId', 'careerId', 'attemptNumber',
+          'rubricVersion', 'rawSubmission', 'deterministicScore', 'evaluationMode',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'assessmentId', 'uid', 'simulationId', 'careerId', 'attemptNumber',
+          'rubricVersion', 'rawSubmission', 'selectedHypotheses',
+          'deterministicScore', 'evaluationMode', 'evaluatorOutput',
+          'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.assessmentId)
+        && data.uid == request.auth.uid
+        && isBoundedString(data.simulationId, 1, 128)
+        && isValidCareerId(data.careerId)
+        && data.attemptNumber is number && data.attemptNumber >= 1 && data.attemptNumber <= 500
+        && isBoundedString(data.rubricVersion, 1, 32)
+        && isBoundedString(data.rawSubmission, 1, 8000)
+        && data.deterministicScore is number && data.deterministicScore >= 0 && data.deterministicScore <= 100
+        && data.evaluationMode in ['ai', 'fallback']
+        && data.status in ['submitted', 'evaluating', 'evaluated', 'failed', 'completed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('selectedHypotheses' in data) || isBoundedList(data.selectedHypotheses, 10))
+        && (!('evaluatorOutput' in data) || data.evaluatorOutput is map);
+    }
+
+    function isValidSkillSnapshot(data) {
+      return data.keys().hasAll([
+          'skillId', 'uid', 'careerId', 'currentLevel', 'targetLevel',
+          'confidence', 'status', 'evidenceCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'skillId', 'uid', 'careerId', 'currentLevel', 'targetLevel',
+          'confidence', 'status', 'evidenceCount', 'explanation',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.skillId)
+        && data.uid == request.auth.uid
+        && isValidCareerId(data.careerId)
+        && data.currentLevel is number && data.currentLevel >= 0 && data.currentLevel <= 100
+        && data.targetLevel is number && data.targetLevel >= 0 && data.targetLevel <= 100
+        && data.confidence is number && data.confidence >= 0 && data.confidence <= 100
+        && data.status in ['Unassessed', 'Developing', 'Demonstrated', 'Strong Evidence']
+        && data.evidenceCount is number && data.evidenceCount >= 0 && data.evidenceCount <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('explanation' in data) || isBoundedString(data.explanation, 0, 600));
+    }
+
+    function isValidEvidenceEntry(data) {
+      return data.keys().hasAll([
+          'evidenceId', 'uid', 'skillId', 'sourceType', 'originLabel',
+          'referenceId', 'score', 'confidence', 'assessor', 'excerpt', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'evidenceId', 'uid', 'skillId', 'sourceType', 'originLabel',
+          'referenceId', 'score', 'confidence', 'assessor', 'excerpt', 'createdAt'
+        ])
+        && isValidId(data.evidenceId)
+        && data.uid == request.auth.uid
+        && isBoundedString(data.skillId, 1, 128)
+        // Verified status is strictly reserved for independent external verification
+        && data.sourceType in ['self-reported', 'assessed', 'applied']
+        && isBoundedString(data.originLabel, 1, 200)
+        && isBoundedString(data.referenceId, 1, 128)
+        && data.score is number && data.score >= 0 && data.score <= 100
+        && data.confidence is number && data.confidence >= 0 && data.confidence <= 100
+        && isBoundedString(data.assessor, 1, 100)
+        && isBoundedString(data.excerpt, 1, 600)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRoadmapItem(data) {
+      return data.keys().hasAll([
+          'itemId', 'uid', 'skillId', 'title', 'rationale', 'difficultyBand',
+          'estimatedMinutes', 'status', 'version', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'itemId', 'uid', 'skillId', 'title', 'rationale', 'difficultyBand',
+          'estimatedMinutes', 'prerequisiteIds', 'linkedRoute', 'resources',
+          'completionCriteria', 'status', 'version', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.itemId)
+        && data.uid == request.auth.uid
+        && isBoundedString(data.skillId, 1, 128)
+        && isBoundedString(data.title, 1, 180)
+        && isBoundedString(data.rationale, 1, 600)
+        && data.difficultyBand in ['foundational', 'guided', 'applied', 'advanced']
+        && data.estimatedMinutes is number && data.estimatedMinutes >= 5 && data.estimatedMinutes <= 2400
+        && data.status in ['locked', 'available', 'in-progress', 'completed']
+        && data.version is number && data.version >= 1 && data.version <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('prerequisiteIds' in data) || isBoundedList(data.prerequisiteIds, 10))
+        && (!('linkedRoute' in data) || isBoundedString(data.linkedRoute, 0, 200))
+        && (!('resources' in data) || isBoundedList(data.resources, 10))
+        && (!('completionCriteria' in data) || isBoundedString(data.completionCriteria, 0, 400));
+    }
+
+    function isValidRoadmapVersion(data) {
+      return data.keys().hasAll([
+          'versionId', 'uid', 'versionNumber', 'reason', 'changes',
+          'snapshotItems', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'versionId', 'uid', 'versionNumber', 'reason', 'changes',
+          'snapshotItems', 'createdAt'
+        ])
+        && isValidId(data.versionId)
+        && data.uid == request.auth.uid
+        && data.versionNumber is number && data.versionNumber >= 1 && data.versionNumber <= 500
+        && isBoundedString(data.reason, 1, 500)
+        && isBoundedList(data.changes, 25)
+        && isBoundedList(data.snapshotItems, 40)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'projectId', 'uid', 'careerId', 'title', 'objective', 'durationDays',
+          'budgetTier', 'milestones', 'tasks', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'projectId', 'uid', 'templateId', 'careerId', 'title', 'objective',
+          'targetSkills', 'durationDays', 'budgetTier', 'equipmentUsed',
+          'milestones', 'tasks', 'deliverables', 'evaluationCriteria',
+          'safetyNotes', 'scopeChanges', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.projectId)
+        && data.uid == request.auth.uid
+        && isValidCareerId(data.careerId)
+        && isBoundedString(data.title, 1, 180)
+        && isBoundedString(data.objective, 1, 800)
+        && data.durationDays is number && data.durationDays >= 1 && data.durationDays <= 180
+        && data.budgetTier in ['zero', 'low', 'moderate']
+        && isBoundedList(data.milestones, 15)
+        && isBoundedList(data.tasks, 40)
+        && data.status in ['active', 'completed']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (!('templateId' in data) || isBoundedString(data.templateId, 0, 128))
+        && (!('targetSkills' in data) || isBoundedList(data.targetSkills, 15))
+        && (!('equipmentUsed' in data) || isBoundedList(data.equipmentUsed, 20))
+        && (!('deliverables' in data) || isBoundedList(data.deliverables, 20))
+        && (!('evaluationCriteria' in data) || isBoundedList(data.evaluationCriteria, 20))
+        && (!('safetyNotes' in data) || isBoundedList(data.safetyNotes, 15))
+        && (!('scopeChanges' in data) || isBoundedList(data.scopeChanges, 30));
+    }
+
+    function isValidInterview(data) {
+      return data.keys().hasAll([
+          'sessionId', 'uid', 'careerId', 'mode', 'questionPrompt',
+          'userAnswer', 'deterministicScore', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'sessionId', 'uid', 'careerId', 'mode', 'questionPrompt',
+          'followUpQuestion', 'userAnswer', 'feedbackOutput',
+          'deterministicScore', 'evaluationMode', 'createdAt'
+        ])
+        && isValidId(data.sessionId)
+        && data.uid == request.auth.uid
+        && isValidCareerId(data.careerId)
+        && data.mode in ['technical', 'behavioral']
+        && isBoundedString(data.questionPrompt, 1, 1000)
+        && isBoundedString(data.userAnswer, 1, 6000)
+        && data.deterministicScore is number && data.deterministicScore >= 0 && data.deterministicScore <= 100
+        && data.createdAt is timestamp
+        && (!('followUpQuestion' in data) || isBoundedString(data.followUpQuestion, 0, 1000))
+        && (!('feedbackOutput' in data) || data.feedbackOutput is map)
+        && (!('evaluationMode' in data) || data.evaluationMode in ['ai', 'fallback']);
+    }
+
+    function isValidJobMatch(data) {
+      return data.keys().hasAll([
+          'matchId', 'uid', 'roleTitle', 'pastedText', 'requirements',
+          'caveats', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'matchId', 'uid', 'roleTitle', 'pastedText', 'sourceAttribution',
+          'requirements', 'caveats', 'evaluationMode', 'createdAt'
+        ])
+        && isValidId(data.matchId)
+        && data.uid == request.auth.uid
+        && isBoundedString(data.roleTitle, 1, 180)
+        && isBoundedString(data.pastedText, 10, 10000)
+        && isBoundedList(data.requirements, 30)
+        && isBoundedString(data.caveats, 1, 1000)
+        && data.createdAt is timestamp
+        && (!('sourceAttribution' in data) || isBoundedString(data.sourceAttribution, 0, 200))
+        && (!('evaluationMode' in data) || data.evaluationMode in ['ai', 'fallback']);
+    }
+
+    // User Root & Owned Subcollections
+    match /users/{uid} {
+      allow get: if isOwnerVerified(uid) && isValidId(uid);
+      allow list: if false;
+      allow create: if isOwnerVerified(uid)
+        && isValidId(uid)
+        && isValidUserProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerVerified(uid)
+        && isValidId(uid)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'educationStage', 'targetCareer', 'weeklyHours',
+          'timelineWeeks', 'budgetTier', 'equipment', 'interests',
+          'selfReportedSkills', 'projectExperience', 'onboardingComplete',
+          'aiConsentAccepted', 'passportVisibility', 'updatedAt'
+        ]);
+      allow delete: if isOwnerVerified(uid) && isValidId(uid);
+
+      match /careerTrials/{trialId} {
+        allow get: if isOwnerVerified(uid) && isValidId(trialId);
+        allow list: if isOwnerVerified(uid) && resource.data.uid == request.auth.uid;
+        allow create: if isOwnerVerified(uid)
+          && isValidId(trialId)
+          && isValidCareerTrial(incoming())
+          && incoming().trialId == trialId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwnerVerified(uid)
+          && isValidId(trialId)
+          && isValidCareerTrial(incoming())
+          && incoming().uid == existing().uid
+          && incoming().trialId == existing().trialId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'responseText', 'hintsUsed', 'deterministicScore', 'evaluationMode',
+            'evaluatorOutput', 'reflection', 'attemptCount', 'updatedAt'
+          ]);
+        allow delete: if isOwnerVerified(uid) && isValidId(trialId);
+      }
+
+      match /assessments/{assessmentId} {
+        allow get: if isOwnerVerified(uid) && isValidId(assessmentId);
+        allow list: if isOwnerVerified(uid) && resource.data.uid == request.auth.uid;
+        allow create: if isOwnerVerified(uid)
+          && isValidId(assessmentId)
+          && isValidAssessment(incoming())
+          && incoming().assessmentId == assessmentId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwnerVerified(uid)
+          && isValidId(assessmentId)
+          && isValidAssessment(incoming())
+          && existing().status != 'completed'
+          && incoming().uid == existing().uid
+          && incoming().assessmentId == existing().assessmentId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'deterministicScore', 'evaluationMode', 'evaluatorOutput', 'status', 'updatedAt'
+          ]);
+        allow delete: if isOwnerVerified(uid) && isValidId(assessmentId);
+      }
+
+      match /skills/{skillId} {
+        allow get: if isOwnerVerified(uid) && isValidId(skillId);
+        allow list: if isOwnerVerified(uid) && resource.data.uid == request.auth.uid;
+        allow create: if isOwnerVerified(uid)
+          && isValidId(skillId)
+          && isValidSkillSnapshot(incoming())
+          && incoming().skillId == skillId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwnerVerified(uid)
+          && isValidId(skillId)
+          && isValidSkillSnapshot(incoming())
+          && incoming().uid == existing().uid
+          && incoming().skillId == existing().skillId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'currentLevel', 'targetLevel', 'confidence', 'status',
+            'evidenceCount', 'explanation', 'updatedAt'
+          ]);
+        allow delete: if isOwnerVerified(uid) && isValidId(skillId);
+      }
+
+      match /evidence/{evidenceId} {
+        allow get: if isOwnerVerified(uid) && isValidId(evidenceId);
+        allow list: if isOwnerVerified(uid) && resource.data.uid == request.auth.uid;
+        allow create: if isOwnerVerified(uid)
+          && isValidId(evidenceId)
+          && isValidEvidenceEntry(incoming())
+          && incoming().evidenceId == evidenceId
+          && incoming().createdAt == request.time;
+        // Evidence ledger entries are immutable once recorded
+        allow update: if false;
+        allow delete: if isOwnerVerified(uid) && isValidId(evidenceId);
+      }
+
+      match /roadmap/{itemId} {
+        allow get: if isOwnerVerified(uid) && isValidId(itemId);
+        allow list: if isOwnerVerified(uid) && resource.data.uid == request.auth.uid;
+        allow create: if isOwnerVerified(uid)
+          && isValidId(itemId)
+          && isValidRoadmapItem(incoming())
+          && incoming().itemId == itemId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwnerVerified(uid)
+          && isValidId(itemId)
+          && isValidRoadmapItem(incoming())
+          && incoming().uid == existing().uid
+          && incoming().itemId == existing().itemId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'rationale', 'difficultyBand', 'estimatedMinutes',
+            'prerequisiteIds', 'linkedRoute', 'resources',
+            'completionCriteria', 'status', 'version', 'updatedAt'
+          ]);
+        allow delete: if isOwnerVerified(uid) && isValidId(itemId);
+      }
+
+      match /roadmapVersions/{versionId} {
+        allow get: if isOwnerVerified(uid) && isValidId(versionId);
+        allow list: if isOwnerVerified(uid) && resource.data.uid == request.auth.uid;
+        allow create: if isOwnerVerified(uid)
+          && isValidId(versionId)
+          && isValidRoadmapVersion(incoming())
+          && incoming().versionId == versionId
+          && incoming().createdAt == request.time;
+        // Version snapshots are immutable audit history
+        allow update: if false;
+        allow delete: if isOwnerVerified(uid) && isValidId(versionId);
+      }
+
+      match /projects/{projectId} {
+        allow get: if isOwnerVerified(uid) && isValidId(projectId);
+        allow list: if isOwnerVerified(uid) && resource.data.uid == request.auth.uid;
+        allow create: if isOwnerVerified(uid)
+          && isValidId(projectId)
+          && isValidProject(incoming())
+          && incoming().projectId == projectId
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time;
+        allow update: if isOwnerVerified(uid)
+          && isValidId(projectId)
+          && isValidProject(incoming())
+          && incoming().uid == existing().uid
+          && incoming().projectId == existing().projectId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'milestones', 'tasks', 'scopeChanges', 'status', 'updatedAt'
+          ]);
+        allow delete: if isOwnerVerified(uid) && isValidId(projectId);
+      }
+
+      match /interviews/{sessionId} {
+        allow get: if isOwnerVerified(uid) && isValidId(sessionId);
+        allow list: if isOwnerVerified(uid) && resource.data.uid == request.auth.uid;
+        allow create: if isOwnerVerified(uid)
+          && isValidId(sessionId)
+          && isValidInterview(incoming())
+          && incoming().sessionId == sessionId
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isOwnerVerified(uid) && isValidId(sessionId);
+      }
+
+      match /jobMatches/{matchId} {
+        allow get: if isOwnerVerified(uid) && isValidId(matchId);
+        allow list: if isOwnerVerified(uid) && resource.data.uid == request.auth.uid;
+        allow create: if isOwnerVerified(uid)
+          && isValidId(matchId)
+          && isValidJobMatch(incoming())
+          && incoming().matchId == matchId
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isOwnerVerified(uid) && isValidId(matchId);
+      }
+    }
+  }
+}

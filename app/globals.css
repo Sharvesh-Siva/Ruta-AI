@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --ruta-canvas: #F4F2ED;
+  --ruta-canvas-deep: #EAE6DF;
+  --ruta-ink: #151A23;
+  --ruta-midnight: #0E1726;
+  --ruta-midnight-elevated: #142034;
+  --ruta-teal: #14B8A6;
+  --ruta-teal-accessible: #0F766E;
+  --ruta-muted-teal: #D8F3EA;
+  --ruta-slate: #243449;
+  --ruta-amber: #E8B56A;
+  --ruta-white: #FFFFFF;
+}
+
+html {
+  background-color: var(--ruta-canvas);
+  color: var(--ruta-ink);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ruta-canvas);
+  color: var(--ruta-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural editorial grid textures */
+.editorial-paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(21, 26, 35, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 26, 35, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.technical-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+:focus-visible {
+  outline: 2px solid #0F766E;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

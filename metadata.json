@@ -1,0 +1,6 @@
+{
+  "name": "Ruta AI",
+  "description": "Find your direction. Prove your potential. Interactive career readiness simulator with evidence-backed skill diagnostics, adaptive roadmaps, constrained projects, and opportunity readiness.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

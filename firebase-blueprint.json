@@ -1,0 +1,560 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Authenticated learner profile, educational context, constraints, goals, and privacy preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name or alias",
+          "maxLength": 100
+        },
+        "educationStage": {
+          "type": "string",
+          "description": "Course, year, or current learning stage",
+          "maxLength": 120
+        },
+        "targetCareer": {
+          "type": "string",
+          "enum": ["embedded-systems", "software-engineer", "data-analyst", "undecided"]
+        },
+        "weeklyHours": {
+          "type": "number",
+          "description": "Available learning hours per week"
+        },
+        "timelineWeeks": {
+          "type": "number",
+          "description": "Target preparation horizon in weeks"
+        },
+        "budgetTier": {
+          "type": "string",
+          "enum": ["zero", "low", "moderate"]
+        },
+        "equipment": {
+          "type": "array",
+          "description": "Available hardware and software tools"
+        },
+        "interests": {
+          "type": "array",
+          "description": "Declared technical areas of interest"
+        },
+        "selfReportedSkills": {
+          "type": "array",
+          "description": "Initial self-reported skill confidence entries"
+        },
+        "projectExperience": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "onboardingComplete": {
+          "type": "boolean"
+        },
+        "aiConsentAccepted": {
+          "type": "boolean"
+        },
+        "passportVisibility": {
+          "type": "string",
+          "enum": ["private", "summary-export"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "targetCareer", "weeklyHours", "budgetTier", "onboardingComplete", "aiConsentAccepted", "createdAt", "updatedAt"]
+    },
+    "CareerTrialRecord": {
+      "title": "Career Trial Record",
+      "description": "Persisted career mini-trial submission, hints used, rubric evaluation, and self-reported reflection.",
+      "type": "object",
+      "properties": {
+        "trialId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "careerId": {
+          "type": "string",
+          "enum": ["embedded-systems", "software-engineer", "data-analyst"]
+        },
+        "responseText": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "hintsUsed": {
+          "type": "number"
+        },
+        "deterministicScore": {
+          "type": "number"
+        },
+        "evaluationMode": {
+          "type": "string",
+          "enum": ["ai", "fallback"]
+        },
+        "evaluatorOutput": {
+          "type": "object"
+        },
+        "reflection": {
+          "type": "object"
+        },
+        "attemptCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["trialId", "uid", "careerId", "responseText", "hintsUsed", "deterministicScore", "evaluationMode", "attemptCount", "createdAt", "updatedAt"]
+    },
+    "SimulationAssessment": {
+      "title": "Simulation Assessment",
+      "description": "Immutable attempt record for a Simulation Lab run including raw submission, rubric version, evaluator output, and deterministic score.",
+      "type": "object",
+      "properties": {
+        "assessmentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "simulationId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "careerId": {
+          "type": "string",
+          "enum": ["embedded-systems", "software-engineer", "data-analyst"]
+        },
+        "attemptNumber": {
+          "type": "number"
+        },
+        "rubricVersion": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "rawSubmission": {
+          "type": "string",
+          "maxLength": 8000
+        },
+        "selectedHypotheses": {
+          "type": "array"
+        },
+        "deterministicScore": {
+          "type": "number"
+        },
+        "evaluationMode": {
+          "type": "string",
+          "enum": ["ai", "fallback"]
+        },
+        "evaluatorOutput": {
+          "type": "object"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["submitted", "evaluating", "evaluated", "failed", "completed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["assessmentId", "uid", "simulationId", "careerId", "attemptNumber", "rubricVersion", "rawSubmission", "deterministicScore", "evaluationMode", "status", "createdAt", "updatedAt"]
+    },
+    "SkillSnapshot": {
+      "title": "Skill Snapshot",
+      "description": "Provisional evidence-informed skill estimate, target, confidence, and status.",
+      "type": "object",
+      "properties": {
+        "skillId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "careerId": {
+          "type": "string",
+          "enum": ["embedded-systems", "software-engineer", "data-analyst"]
+        },
+        "currentLevel": {
+          "type": "number"
+        },
+        "targetLevel": {
+          "type": "number"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Unassessed", "Developing", "Demonstrated", "Strong Evidence"]
+        },
+        "evidenceCount": {
+          "type": "number"
+        },
+        "explanation": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["skillId", "uid", "careerId", "currentLevel", "targetLevel", "confidence", "status", "evidenceCount", "createdAt", "updatedAt"]
+    },
+    "SkillEvidenceEntry": {
+      "title": "Skill Evidence Entry",
+      "description": "Immutable evidence ledger entry linking a skill claim or estimate to its concrete source.",
+      "type": "object",
+      "properties": {
+        "evidenceId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "skillId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["self-reported", "assessed", "applied", "verified"]
+        },
+        "originLabel": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "referenceId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "score": {
+          "type": "number"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "assessor": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["evidenceId", "uid", "skillId", "sourceType", "originLabel", "referenceId", "score", "confidence", "assessor", "excerpt", "createdAt"]
+    },
+    "RoadmapItem": {
+      "title": "Roadmap Action Item",
+      "description": "Sequenced roadmap task with prerequisites, difficulty band, rationale, and completion status.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "skillId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "difficultyBand": {
+          "type": "string",
+          "enum": ["foundational", "guided", "applied", "advanced"]
+        },
+        "estimatedMinutes": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["locked", "available", "in-progress", "completed"]
+        },
+        "version": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["itemId", "uid", "skillId", "title", "rationale", "difficultyBand", "estimatedMinutes", "status", "version", "createdAt", "updatedAt"]
+    },
+    "RoadmapVersion": {
+      "title": "Roadmap Version Snapshot",
+      "description": "Audit log of roadmap adaptations explaining what changed and enabling undo.",
+      "type": "object",
+      "properties": {
+        "versionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "versionNumber": {
+          "type": "number"
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "changes": {
+          "type": "array"
+        },
+        "snapshotItems": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["versionId", "uid", "versionNumber", "reason", "changes", "snapshotItems", "createdAt"]
+    },
+    "ProjectRecord": {
+      "title": "Project Studio Record",
+      "description": "Constrained, template-adapted project with milestones, tasks, artifacts, and adaptation log.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "careerId": {
+          "type": "string",
+          "enum": ["embedded-systems", "software-engineer", "data-analyst"]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "objective": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "durationDays": {
+          "type": "number"
+        },
+        "budgetTier": {
+          "type": "string",
+          "enum": ["zero", "low", "moderate"]
+        },
+        "milestones": {
+          "type": "array"
+        },
+        "tasks": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "completed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["projectId", "uid", "careerId", "title", "objective", "durationDays", "budgetTier", "milestones", "tasks", "status", "createdAt", "updatedAt"]
+    },
+    "InterviewSession": {
+      "title": "Interview Session",
+      "description": "Interview simulator session with mode, prompt, user response, and rubric feedback.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "careerId": {
+          "type": "string",
+          "enum": ["embedded-systems", "software-engineer", "data-analyst"]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["technical", "behavioral"]
+        },
+        "questionPrompt": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "userAnswer": {
+          "type": "string",
+          "maxLength": 6000
+        },
+        "deterministicScore": {
+          "type": "number"
+        },
+        "feedbackOutput": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["sessionId", "uid", "careerId", "mode", "questionPrompt", "userAnswer", "deterministicScore", "createdAt"]
+    },
+    "JobMatchAnalysis": {
+      "title": "Job Description Match Analysis",
+      "description": "Analysis of a user-pasted job description mapped transparently against evidence and self-reported skills.",
+      "type": "object",
+      "properties": {
+        "matchId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "roleTitle": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "pastedText": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "requirements": {
+          "type": "array"
+        },
+        "caveats": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["matchId", "uid", "roleTitle", "pastedText", "requirements", "caveats", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Learner profile, constraints, goals, and consent state"
+    },
+    "/users/{uid}/careerTrials/{trialId}": {
+      "schema": { "$ref": "#/entities/CareerTrialRecord" },
+      "description": "Mini-trial attempts and self-reported reflections"
+    },
+    "/users/{uid}/assessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/SimulationAssessment" },
+      "description": "Simulation Lab evaluation history"
+    },
+    "/users/{uid}/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/SkillSnapshot" },
+      "description": "Evidence-backed provisional skill estimates"
+    },
+    "/users/{uid}/evidence/{evidenceId}": {
+      "schema": { "$ref": "#/entities/SkillEvidenceEntry" },
+      "description": "Immutable evidence ledger entries"
+    },
+    "/users/{uid}/roadmap/{itemId}": {
+      "schema": { "$ref": "#/entities/RoadmapItem" },
+      "description": "Current adaptive roadmap action items"
+    },
+    "/users/{uid}/roadmapVersions/{versionId}": {
+      "schema": { "$ref": "#/entities/RoadmapVersion" },
+      "description": "Versioned roadmap adaptation history"
+    },
+    "/users/{uid}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectRecord" },
+      "description": "Constrained projects and milestone/task progress"
+    },
+    "/users/{uid}/interviews/{sessionId}": {
+      "schema": { "$ref": "#/entities/InterviewSession" },
+      "description": "Interview simulator attempts and feedback"
+    },
+    "/users/{uid}/jobMatches/{matchId}": {
+      "schema": { "$ref": "#/entities/JobMatchAnalysis" },
+      "description": "User-pasted job description competency analyses"
+    }
+  }
+}
