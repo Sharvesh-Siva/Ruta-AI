@@ -90,10 +90,15 @@ export async function loadUserWorkspaceFromFirestore(
   ]);
 
   const nowIso = new Date().toISOString();
+  const rebuiltSkills = rebuildAllSkillSnapshots(uid, evidence, nowIso);
+  const storedBySkillId = new Map(storedSkills.map((s) => [s.skillId, s]));
   const skills =
-    storedSkills.length > 0
-      ? storedSkills
-      : rebuildAllSkillSnapshots(uid, evidence, nowIso);
+    evidence.length > 0 || storedSkills.length === 0
+      ? rebuiltSkills.map((snap) => {
+          const prev = storedBySkillId.get(snap.skillId);
+          return prev ? { ...snap, createdAt: prev.createdAt } : snap;
+        })
+      : storedSkills;
 
   return {
     profile,

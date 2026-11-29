@@ -100,6 +100,47 @@ export function runFallbackInterviewEvaluation(
 }
 
 /**
+ * Enriches JD requirements with explicit 4-way provenance separation:
+ * assessed vs applied vs self-reported vs unverified.
+ */
+export function enrichJDAnalysisWithProvenance(
+  analysis: JDAnalysisOutput,
+  evidence: SkillEvidenceEntry[]
+): JDAnalysisOutput {
+  return {
+    ...analysis,
+    requirements: analysis.requirements.map((req) => {
+      const skillEvidence = req.mappedSkillId
+        ? evidence.filter((e) => e.skillId === req.mappedSkillId)
+        : [];
+      const assessedCount = skillEvidence.filter((e) => e.sourceType === 'assessed').length;
+      const appliedCount = skillEvidence.filter((e) => e.sourceType === 'applied').length;
+      const selfReportedCount = skillEvidence.filter(
+        (e) => e.sourceType === 'self-reported'
+      ).length;
+
+      let primaryProvenance: 'assessed' | 'applied' | 'self-reported' | 'unverified' =
+        'unverified';
+      if (appliedCount > 0) {
+        primaryProvenance = 'applied';
+      } else if (assessedCount > 0) {
+        primaryProvenance = 'assessed';
+      } else if (selfReportedCount > 0 || req.evidenceStatus === 'self-reported-only') {
+        primaryProvenance = 'self-reported';
+      }
+
+      return {
+        ...req,
+        primaryProvenance,
+        assessedCount,
+        appliedCount,
+        selfReportedCount,
+      };
+    }),
+  };
+}
+
+/**
  * Deterministic non-AI fallback for Job Description Matching.
  * Extracts lines/requirements from pasted JD text and compares against
  * assessed/applied evidence vs self-reported claims separately.
@@ -143,6 +184,8 @@ export function runFallbackJDAnalysis(params: {
     const skillEvidence = mappedSkill
       ? params.evidence.filter((e) => e.skillId === mappedSkill)
       : [];
+    const assessedEntries = skillEvidence.filter((e) => e.sourceType === 'assessed');
+    const appliedEntries = skillEvidence.filter((e) => e.sourceType === 'applied');
     const assessedOrApplied = skillEvidence.filter(
       (e) => e.sourceType !== 'self-reported'
     );
@@ -162,6 +205,15 @@ export function runFallbackJDAnalysis(params: {
       evidenceStatus = 'self-reported-only';
     }
 
+    const primaryProvenance: JDRequirement['primaryProvenance'] =
+      appliedEntries.length > 0
+        ? 'applied'
+        : assessedEntries.length > 0
+          ? 'assessed'
+          : selfOnly.length > 0
+            ? 'self-reported'
+            : 'unverified';
+
     const evidenceRefs = assessedOrApplied
       .slice(0, 2)
       .map((e) => `${e.originLabel} (${e.score}/100, ${e.sourceType})`)
@@ -177,10 +229,14 @@ export function runFallbackJDAnalysis(params: {
       mappedSkillId: mappedSkill,
       mappingConfidence: bestOverlap >= 2 ? 'direct' : bestOverlap === 1 ? 'uncertain' : 'unmapped',
       evidenceStatus,
+      primaryProvenance,
+      assessedCount: assessedEntries.length,
+      appliedCount: appliedEntries.length,
+      selfReportedCount: selfOnly.length,
       evidenceRefs,
       gapSummary:
         evidenceStatus === 'demonstrated-evidence'
-          ? 'Backed by assessed or applied evidence in your ledger.'
+          ? `Backed by ${appliedEntries.length} applied and ${assessedEntries.length} assessed evidence record(s) in your ledger.`
           : evidenceStatus === 'self-reported-only'
             ? 'Claimed during onboarding, but lacks assessed simulation or applied project evidence.'
             : 'No linked assessment or project artifact in your current ledger.',
@@ -202,6 +258,10 @@ export function runFallbackJDAnalysis(params: {
               mappedSkillId: null,
               mappingConfidence: 'unmapped',
               evidenceStatus: 'missing-evidence',
+              primaryProvenance: 'unverified',
+              assessedCount: 0,
+              appliedCount: 0,
+              selfReportedCount: 0,
               evidenceRefs: [],
               gapSummary: 'Input did not contain distinct requirement lines.',
               suggestedAction: 'Paste a full role description with responsibilities and qualifications.',

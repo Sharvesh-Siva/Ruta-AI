@@ -32,6 +32,7 @@ export function deriveSkillStatus(
  * Deterministic evidence-informed provisional skill estimator.
  * Avoids swinging wildly on a single short assessment by combining multiple observations,
  * weighting by source quality and recency, and reporting confidence transparently.
+ * Includes anti-inflation guardrails so high self-reported claims never pull up low assessed performance.
  */
 export function computeSkillSnapshotFromEvidence(
   uid: string,
@@ -55,14 +56,38 @@ export function computeSkillSnapshotFromEvidence(
       evidenceCount: 0,
       explanation:
         'No evidence recorded yet. Complete a trial, simulation, or project task to establish a baseline estimate.',
+      hasConflict: false,
       createdAt: nowIso,
       updatedAt: nowIso,
     };
   }
 
+  const nonSelfEntries = skillEntries.filter((e) => e.sourceType !== 'self-reported');
+  const selfEntries = skillEntries.filter((e) => e.sourceType === 'self-reported');
+
+  const avgNonSelfScore =
+    nonSelfEntries.length > 0
+      ? nonSelfEntries.reduce((acc, e) => acc + e.score, 0) / nonSelfEntries.length
+      : null;
+
+  const maxSelfScore =
+    selfEntries.length > 0 ? Math.max(...selfEntries.map((e) => e.score)) : null;
+
+  const hasConflict =
+    avgNonSelfScore !== null &&
+    maxSelfScore !== null &&
+    Math.abs(maxSelfScore - avgNonSelfScore) >= 25;
+
+  const conflictNotice =
+    hasConflict && avgNonSelfScore !== null && maxSelfScore !== null
+      ? maxSelfScore > avgNonSelfScore
+        ? `Self-reported claim (${Math.round(maxSelfScore)}/100) exceeds assessed/applied evidence (${Math.round(avgNonSelfScore)}/100). Estimate anchored to demonstrated evidence.`
+        : `Assessed/applied evidence (${Math.round(avgNonSelfScore)}/100) exceeds initial self-report (${Math.round(maxSelfScore)}/100).`
+      : undefined;
+
   let weightedScoreSum = 0;
   let totalWeight = 0;
-  let assessedOrAppliedCount = 0;
+  const assessedOrAppliedCount = nonSelfEntries.length;
   const nowMs = new Date(nowIso).getTime();
 
   skillEntries.forEach((entry, index) => {
@@ -72,14 +97,21 @@ export function computeSkillSnapshotFromEvidence(
     );
     const recencyFactor = Math.max(0.55, 1 - ageDays / 90);
     const orderFactor = Math.max(0.65, 1 - index * 0.08);
-    const sourceFactor = SOURCE_WEIGHTS[entry.sourceType];
+    // Down-weight self-reported claims when real assessed or applied evidence exists
+    const sourceFactor =
+      entry.sourceType === 'self-reported' && assessedOrAppliedCount > 0
+        ? 0.12
+        : SOURCE_WEIGHTS[entry.sourceType];
     const w = sourceFactor * recencyFactor * orderFactor;
 
-    weightedScoreSum += entry.score * w;
+    // Anti-inflation cap: a self-reported claim cannot inflate the score above demonstrated evidence
+    const effectiveEntryScore =
+      entry.sourceType === 'self-reported' && avgNonSelfScore !== null
+        ? Math.min(entry.score, Math.round(avgNonSelfScore))
+        : entry.score;
+
+    weightedScoreSum += effectiveEntryScore * w;
     totalWeight += w;
-    if (entry.sourceType !== 'self-reported') {
-      assessedOrAppliedCount += 1;
-    }
   });
 
   const rawEstimate = totalWeight > 0 ? weightedScoreSum / totalWeight : 0;
@@ -103,7 +135,9 @@ export function computeSkillSnapshotFromEvidence(
     confidence: Math.round(baseConfidence),
     status,
     evidenceCount: skillEntries.length,
-    explanation: `Provisional estimate (${currentLevel}/100, heuristic) derived from ${skillEntries.length} ledger entry(s), ${assessedOrAppliedCount} assessed/applied. Latest: ${latest.originLabel} (${latest.score}/100).`,
+    explanation: `Provisional estimate (${currentLevel}/100, heuristic) derived from ${skillEntries.length} ledger entry(s), ${assessedOrAppliedCount} assessed/applied. Latest: ${latest.originLabel} (${latest.score}/100).${conflictNotice ? ` ${conflictNotice}` : ''}`,
+    hasConflict,
+    conflictNotice,
     createdAt: skillEntries[skillEntries.length - 1].createdAt,
     updatedAt: nowIso,
   };

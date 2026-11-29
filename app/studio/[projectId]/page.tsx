@@ -28,11 +28,11 @@ export default function ProjectExecutionPage() {
 
   if (!project) {
     return (
-      <div className="bg-[#101A2C] text-white min-h-[70vh] flex flex-col items-center justify-center p-6 text-center space-y-4">
+      <div className="bg-[#24143D] text-white min-h-[70vh] flex flex-col items-center justify-center p-6 text-center space-y-4">
         <h1 className="font-display text-2xl font-bold">Project Not Found</h1>
         <Link
           href="/studio"
-          className="px-4 py-2 rounded-md bg-[#14B8A6] text-[#101A2C] text-xs font-semibold"
+          className="px-4 py-2 rounded-md bg-[#EDE4FF] text-[#302044] text-xs font-semibold"
         >
           Back to Project Studio
         </Link>
@@ -87,14 +87,14 @@ export default function ProjectExecutionPage() {
   };
 
   return (
-    <div className="bg-[#101A2C] text-white min-h-[calc(100vh-4rem)]">
+    <div className="bg-[#24143D] text-white min-h-[calc(100vh-4rem)]">
       {/* Studio Top Bar */}
-      <div className="border-b border-white/10 bg-[#0B1322]">
+      <div className="border-b border-white/16 bg-[#170C29]">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
             <Link
               href="/studio"
-              className="inline-flex items-center gap-1.5 text-xs text-[#14B8A6] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs text-[#EDE4FF] hover:underline"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               All Projects
@@ -102,21 +102,21 @@ export default function ProjectExecutionPage() {
             <h1 className="font-display text-2xl font-bold text-white">
               {project.title}
             </h1>
-            <p className="text-xs text-white/70">
+            <p className="text-xs text-[#E4D7FF]/80">
               Duration: {project.durationDays} days · Budget: {project.budgetTier} · Gear: {project.equipmentUsed.join(', ')}
             </p>
           </div>
 
           <div className="min-w-[180px] space-y-1.5">
             <div className="flex justify-between text-xs">
-              <span className="text-white/70">Completed Progress</span>
-              <span className="font-mono-tabular font-semibold text-[#14B8A6]">
+              <span className="text-[#E4D7FF]/80">Completed Progress</span>
+              <span className="font-mono-tabular font-semibold text-[#EDE4FF]">
                 {progress}%
               </span>
             </div>
-            <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+            <div className="h-2 rounded-full bg-white/15 overflow-hidden">
               <div
-                className="h-full bg-[#14B8A6] transition-all"
+                className="h-full bg-[#EDE4FF] transition-all"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -128,15 +128,15 @@ export default function ProjectExecutionPage() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left: Milestone & Task Queue + Constraints */}
         <aside className="lg:col-span-5 space-y-6">
-          <div className="rounded-lg border border-white/15 bg-[#172338]/70 p-5 space-y-2">
-            <h2 className="text-xs font-semibold text-[#14B8A6]">Project Objective</h2>
-            <p className="text-xs text-white/85 leading-relaxed">{project.objective}</p>
+          <div className="rounded-lg border border-white/16 bg-[#311B52]/80 p-5 space-y-2">
+            <h2 className="text-xs font-semibold text-[#EDE4FF]">Project Objective</h2>
+            <p className="text-xs text-[#E4D7FF]/90 leading-relaxed">{project.objective}</p>
             {project.scopeChanges.length > 0 && (
-              <div className="pt-2 border-t border-white/10 space-y-1">
+              <div className="pt-2 border-t border-white/16 space-y-1">
                 <div className="text-[11px] font-semibold text-[#E8B56A]">
                   Constraint &amp; Difficulty Adaptations:
                 </div>
-                <ul className="space-y-1 text-[11px] text-white/75">
+                <ul className="space-y-1 text-[11px] text-[#E4D7FF]/80">
                   {project.scopeChanges.map((sc, i) => (
                     <li key={i}>• {sc}</li>
                   ))}
@@ -146,7 +146,7 @@ export default function ProjectExecutionPage() {
           </div>
 
           <div className="space-y-3">
-            <h2 className="text-xs font-semibold text-white/75">
+            <h2 className="text-xs font-semibold text-[#E4D7FF]">
               Milestone Tasks ({project.tasks.filter((t) => t.status === 'completed').length}/{project.tasks.length} completed)
             </h2>
             {project.tasks.map((task, idx) => {
@@ -161,17 +161,17 @@ export default function ProjectExecutionPage() {
                   onClick={() => setSelectedTaskId(task.id)}
                   className={`w-full text-left p-4 rounded-lg border transition-colors cursor-pointer ${
                     isSelected
-                      ? 'border-[#14B8A6] bg-[#14B8A6]/15'
-                      : 'border-white/12 bg-[#0B1322] hover:border-white/25'
+                      ? 'border-[#EDE4FF] bg-[#673AB7]/40'
+                      : 'border-white/16 bg-[#170C29] hover:border-white/30'
                   }`}
                 >
-                  <div className="flex items-center justify-between text-[11px] text-white/65 mb-1">
+                  <div className="flex items-center justify-between text-[11px] text-[#E4D7FF]/75 mb-1">
                     <span>
                       Task {idx + 1} · {task.estimatedMinutes}m · Weight {task.weight}%
                     </span>
                     <span className="inline-flex items-center gap-1 capitalize font-semibold">
                       {isLocked && <Lock className="w-3 h-3" />}
-                      {isDone && <CheckCircle2 className="w-3 h-3 text-[#14B8A6]" />}
+                      {isDone && <CheckCircle2 className="w-3 h-3 text-[#EDE4FF]" />}
                       {task.status}
                     </span>
                   </div>
@@ -182,7 +182,7 @@ export default function ProjectExecutionPage() {
                     </div>
                   )}
                   {task.isExtension && (
-                    <div className="text-[11px] text-[#14B8A6] mt-1">
+                    <div className="text-[11px] text-[#EDE4FF] mt-1">
                       Stretch Verification Extension
                     </div>
                   )}
@@ -191,9 +191,9 @@ export default function ProjectExecutionPage() {
             })}
           </div>
 
-          <div className="rounded-lg border border-white/12 bg-[#0B1322] p-4 space-y-2 text-xs text-white/75">
+          <div className="rounded-lg border border-white/16 bg-[#170C29] p-4 space-y-2 text-xs text-[#E4D7FF]/85">
             <div className="flex items-center gap-1.5 font-semibold text-white">
-              <ShieldCheck className="w-4 h-4 text-[#14B8A6]" />
+              <ShieldCheck className="w-4 h-4 text-[#EDE4FF]" />
               Safety &amp; Zero-Cost Alternatives
             </div>
             <ul className="space-y-1 text-[11px]">
@@ -206,10 +206,10 @@ export default function ProjectExecutionPage() {
 
         {/* Right: Current Task Execution & Evidence Submission */}
         <section className="lg:col-span-7 space-y-6">
-          <div className="rounded-lg border border-white/15 bg-[#0B1322] p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+          <div className="rounded-lg border border-white/16 bg-[#170C29] p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/16 pb-4">
               <div>
-                <span className="text-xs text-[#14B8A6] font-medium">
+                <span className="text-xs text-[#EDE4FF] font-medium">
                   Active Task · Skill: {activeTask.skillId}
                 </span>
                 <h2 className="font-display text-xl font-bold text-white mt-0.5">
@@ -221,30 +221,30 @@ export default function ProjectExecutionPage() {
               </span>
             </div>
 
-            <div className="space-y-3 text-sm text-white/85 leading-relaxed">
+            <div className="space-y-3 text-sm text-[#E4D7FF]/95 leading-relaxed">
               <p>{activeTask.instructions}</p>
-              <div className="rounded border border-white/10 bg-[#172338]/70 p-3.5 text-xs space-y-1">
+              <div className="rounded border border-white/16 bg-[#311B52]/80 p-3.5 text-xs space-y-1">
                 <div className="font-semibold text-white">Completion Condition:</div>
-                <p className="text-white/80">{activeTask.completionCondition}</p>
+                <p className="text-[#E4D7FF]">{activeTask.completionCondition}</p>
               </div>
             </div>
 
             {activeTask.evaluationFeedback && (
               <div
                 aria-live="polite"
-                className="rounded-md border border-[#14B8A6]/40 bg-[#14B8A6]/10 p-4 space-y-1.5 text-xs"
+                className="rounded-md border border-[#EDE4FF]/40 bg-[#673AB7]/25 p-4 space-y-1.5 text-xs"
               >
                 <div className="flex items-center justify-between font-semibold text-white">
                   <span>
                     Latest Evaluation ({activeTask.evaluationMode === 'ai' ? 'AI Review' : 'Heuristic Check'})
                   </span>
-                  <span className="font-mono-tabular text-[#14B8A6]">
+                  <span className="font-mono-tabular text-[#EDE4FF]">
                     {activeTask.evaluationScore}/100
                   </span>
                 </div>
-                <p className="text-white/85 leading-relaxed">{activeTask.evaluationFeedback}</p>
+                <p className="text-[#E4D7FF] leading-relaxed">{activeTask.evaluationFeedback}</p>
                 {activeTask.submissionText && (
-                  <p className="text-[11px] text-white/60 pt-1">
+                  <p className="text-[11px] text-[#E4D7FF]/70 pt-1">
                     Preserved submission: {activeTask.submissionText.slice(0, 180)}
                     {activeTask.submissionText.length > 180 ? '...' : ''}
                   </p>
@@ -253,14 +253,14 @@ export default function ProjectExecutionPage() {
             )}
 
             {activeTask.status === 'locked' ? (
-              <div className="rounded-md border border-white/15 bg-white/5 p-4 text-xs text-white/75 flex items-center gap-2">
+              <div className="rounded-md border border-white/16 bg-white/5 p-4 text-xs text-[#E4D7FF] flex items-center gap-2">
                 <Lock className="w-4 h-4 text-[#E8B56A] shrink-0" />
                 <span>
                   This task unlocks automatically after completing the preceding available task.
                 </span>
               </div>
             ) : (
-              <form onSubmit={handleSubmitDeliverable} className="space-y-4 pt-2 border-t border-white/10">
+              <form onSubmit={handleSubmitDeliverable} className="space-y-4 pt-2 border-t border-white/16">
                 <label className="block space-y-1.5 text-xs">
                   <span className="font-semibold text-white">
                     Deliverable Evidence: {activeTask.deliverablePrompt}
@@ -271,7 +271,7 @@ export default function ProjectExecutionPage() {
                     value={submissionText}
                     onChange={(e) => setSubmissionText(e.target.value)}
                     placeholder="Paste your pinout, code snippet, SQL query, test log, or verification notes..."
-                    className="w-full rounded-md border border-white/20 bg-[#101A2C] p-3.5 text-sm text-white placeholder:text-white/40 focus:border-[#14B8A6] focus:outline-none"
+                    className="w-full rounded-md border border-white/20 bg-[#24143D] p-3.5 text-sm text-white placeholder:text-white/40 focus:border-[#EDE4FF] focus:outline-none"
                   />
                 </label>
 
@@ -284,7 +284,7 @@ export default function ProjectExecutionPage() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <Link
                     href="/passport"
-                    className="text-xs text-[#14B8A6] hover:underline inline-flex items-center gap-1"
+                    className="text-xs text-[#EDE4FF] hover:underline inline-flex items-center gap-1"
                   >
                     View Career Passport Evidence
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -292,7 +292,7 @@ export default function ProjectExecutionPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#14B8A6] text-[#101A2C] text-xs font-semibold hover:bg-[#14B8A6]/90 disabled:opacity-60 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#EDE4FF] text-[#302044] text-xs font-semibold hover:bg-white disabled:opacity-60 cursor-pointer"
                   >
                     {submitting ? (
                       <>

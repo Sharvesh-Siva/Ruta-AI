@@ -52,7 +52,7 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${plusJakarta.variable} ${ibmPlexMono.variable}`}
     >
-      <body suppressHydrationWarning className="min-h-screen bg-[#F4F2ED] text-[#151A23]">
+      <body suppressHydrationWarning className="min-h-screen bg-[#F7F3FF] text-[#302044]">
         <ErrorBoundary>
           <WorkspaceProvider>
             <AppShell>{children}</AppShell>

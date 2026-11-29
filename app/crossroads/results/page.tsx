@@ -14,23 +14,23 @@ export default function CareerComparisonPage() {
       <div className="space-y-2">
         <Link
           href="/crossroads"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0F766E] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#673AB7] hover:underline"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Career Crossroads
         </Link>
-        <h1 className="font-display text-3xl font-bold text-[#151A23]">
+        <h1 className="font-display text-3xl font-bold text-[#302044]">
           Career Signal Comparison
         </h1>
-        <p className="text-sm text-[#151A23]/75 max-w-2xl">
+        <p className="text-sm text-[#302044]/75 max-w-2xl">
           Observed performance from rubric assessments is shown separately from your self-reported interest and confidence. One short trial never determines career destiny.
         </p>
       </div>
 
-      <div className="rounded-lg border border-[#151A23]/12 bg-white overflow-x-auto">
+      <div className="rounded-lg border border-[#302044]/12 bg-white overflow-x-auto">
         <table className="w-full text-left border-collapse text-sm">
           <thead>
-            <tr className="border-b border-[#151A23]/10 text-xs text-[#151A23]/65">
+            <tr className="border-b border-[#302044]/10 text-xs text-[#302044]/65">
               <th className="py-3.5 px-5 font-semibold">Career Track</th>
               <th className="py-3.5 px-5 font-semibold">Assessed Performance (Rubric)</th>
               <th className="py-3.5 px-5 font-semibold">Self-Reported Interest</th>
@@ -39,27 +39,27 @@ export default function CareerComparisonPage() {
               <th className="py-3.5 px-5 font-semibold text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#151A23]/10">
+          <tbody className="divide-y divide-[#302044]/10">
             {CAREER_LIST.map((career) => {
               const trial = state.trials.find((t) => t.careerId === career.id);
               return (
-                <tr key={career.id} className="hover:bg-[#F4F2ED]/50">
+                <tr key={career.id} className="hover:bg-[#F7F3FF]">
                   <td className="py-4 px-5">
-                    <div className="font-semibold text-[#151A23]">{career.name}</div>
-                    <div className="text-xs text-[#151A23]/65">{career.shortLabel}</div>
+                    <div className="font-semibold text-[#302044]">{career.name}</div>
+                    <div className="text-xs text-[#302044]/65">{career.shortLabel}</div>
                   </td>
                   <td className="py-4 px-5 font-mono-tabular">
                     {trial ? (
                       <div>
-                        <span className="font-semibold text-[#0F766E]">
+                        <span className="font-semibold text-[#673AB7]">
                           {trial.deterministicScore}/100
                         </span>
-                        <div className="text-[11px] text-[#151A23]/60">
+                        <div className="text-[11px] text-[#302044]/60">
                           {trial.evaluationMode === 'ai' ? 'AI rubric' : 'Fallback heuristic'} · {trial.hintsUsed} hint(s)
                         </div>
                       </div>
                     ) : (
-                      <span className="text-xs text-[#151A23]/55">Not yet assessed</span>
+                      <span className="text-xs text-[#302044]/55">Not yet assessed</span>
                     )}
                   </td>
                   <td className="py-4 px-5 font-mono-tabular">
@@ -74,7 +74,7 @@ export default function CareerComparisonPage() {
                   <td className="py-4 px-5 text-right">
                     <Link
                       href={`/crossroads/${career.id}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F766E] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#673AB7] hover:underline"
                     >
                       {trial ? 'Retry / Reflect' : 'Start Trial'}
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -87,8 +87,8 @@ export default function CareerComparisonPage() {
         </table>
       </div>
 
-      <div className="rounded-lg border border-[#151A23]/15 bg-[#D8F3EA]/45 p-5 flex items-start gap-3 text-xs text-[#151A23]">
-        <Info className="w-4 h-4 text-[#0F766E] shrink-0 mt-0.5" />
+      <div className="rounded-lg border border-[#673AB7]/25 bg-[#EDE4FF]/70 p-5 flex items-start gap-3 text-xs text-[#302044]">
+        <Info className="w-4 h-4 text-[#673AB7] shrink-0 mt-0.5" />
         <div className="space-y-1 leading-relaxed">
           <p className="font-semibold">How to Interpret These Signals Honestly</p>
           <p>

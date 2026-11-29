@@ -96,14 +96,14 @@ export default function ProjectStudioPage() {
 
   return (
     <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      <div className="space-y-2 border-b border-[#151A23]/10 pb-6">
-        <p className="text-xs font-medium text-[#0F766E]">
+      <div className="space-y-2 border-b border-[#302044]/12 pb-6">
+        <p className="text-xs font-medium text-[#673AB7]">
           Project Forge &amp; Execution Studio
         </p>
-        <h1 className="font-display text-3xl font-bold text-[#151A23]">
+        <h1 className="font-display text-3xl font-bold text-[#302044]">
           Constrained, Evidence-Producing Projects
         </h1>
-        <p className="text-sm text-[#151A23]/75 max-w-2xl">
+        <p className="text-sm text-[#302044]/75 max-w-2xl">
           Projects start from curated, safety-checked templates and adapt strictly to your time, budget, and equipment—never inventing inaccessible hardware or paid tools.
         </p>
       </div>
@@ -112,9 +112,9 @@ export default function ProjectStudioPage() {
         {/* Constrained Project Generator Form */}
         <form
           onSubmit={handleGenerate}
-          className="lg:col-span-7 rounded-lg border border-[#151A23]/12 bg-white p-6 sm:p-7 space-y-6"
+          className="lg:col-span-7 rounded-lg border border-[#302044]/12 bg-white p-6 sm:p-7 space-y-6"
         >
-          <h2 className="font-display text-lg font-bold text-[#151A23]">
+          <h2 className="font-display text-lg font-bold text-[#302044]">
             Configure Project Constraints
           </h2>
 
@@ -126,8 +126,8 @@ export default function ProjectStudioPage() {
                 onClick={() => setCareerId(c.id)}
                 className={`p-3 rounded-md border text-left text-xs font-semibold cursor-pointer ${
                   careerId === c.id
-                    ? 'border-[#101A2C] bg-[#101A2C] text-white'
-                    : 'border-[#151A23]/15 bg-[#F4F2ED]/50 text-[#151A23]'
+                    ? 'border-[#4B238B] bg-[#4B238B] text-white'
+                    : 'border-[#302044]/15 bg-[#F7F3FF] text-[#302044]'
                 }`}
               >
                 {c.shortLabel}
@@ -135,20 +135,20 @@ export default function ProjectStudioPage() {
             ))}
           </div>
 
-          <div className="rounded-md border border-[#151A23]/10 bg-[#F4F2ED]/60 p-4 space-y-1">
-            <div className="text-xs font-semibold text-[#0F766E]">
+          <div className="rounded-md border border-[#673AB7]/20 bg-[#EDE4FF]/60 p-4 space-y-1">
+            <div className="text-xs font-semibold text-[#673AB7]">
               Curated Template: {template.title}
             </div>
-            <p className="text-xs text-[#151A23]/80 leading-relaxed">
+            <p className="text-xs text-[#302044]/80 leading-relaxed">
               {template.objective}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <label className="block space-y-1.5 text-xs">
-              <div className="flex justify-between font-semibold text-[#151A23]">
+              <div className="flex justify-between font-semibold text-[#302044]">
                 <span>Duration Budget</span>
-                <span className="font-mono-tabular text-[#0F766E]">{durationDays} days</span>
+                <span className="font-mono-tabular text-[#673AB7]">{durationDays} days</span>
               </div>
               <input
                 type="range"
@@ -156,16 +156,16 @@ export default function ProjectStudioPage() {
                 max={30}
                 value={durationDays}
                 onChange={(e) => setDurationDays(Number(e.target.value))}
-                className="w-full accent-[#0F766E]"
+                className="w-full accent-[#673AB7]"
               />
             </label>
 
             <label className="block space-y-1.5 text-xs">
-              <span className="font-semibold text-[#151A23] block">Spend Limit</span>
+              <span className="font-semibold text-[#302044] block">Spend Limit</span>
               <select
                 value={budgetTier}
                 onChange={(e) => setBudgetTier(e.target.value as BudgetTier)}
-                className="w-full rounded-md border border-[#151A23]/20 bg-white px-3 py-2 text-xs"
+                className="w-full rounded-md border border-[#302044]/20 bg-white px-3 py-2 text-xs"
               >
                 <option value="zero">$0 (Zero additional spend)</option>
                 <option value="low">Low (&lt;$25)</option>
@@ -175,7 +175,7 @@ export default function ProjectStudioPage() {
           </div>
 
           <div className="space-y-2">
-            <span className="text-xs font-semibold text-[#151A23] block">
+            <span className="text-xs font-semibold text-[#302044] block">
               Available Hardware &amp; Tools
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -188,8 +188,8 @@ export default function ProjectStudioPage() {
                     onClick={() => toggleEquip(item)}
                     className={`px-3 py-2 rounded border text-left text-xs cursor-pointer ${
                       active
-                        ? 'border-[#0F766E] bg-[#D8F3EA]/60 font-semibold text-[#151A23]'
-                        : 'border-[#151A23]/15 bg-white text-[#151A23]/75'
+                        ? 'border-[#673AB7] bg-[#EDE4FF] font-semibold text-[#302044]'
+                        : 'border-[#302044]/15 bg-white text-[#302044]/75'
                     }`}
                   >
                     {item}
@@ -200,7 +200,7 @@ export default function ProjectStudioPage() {
           </div>
 
           <label className="block space-y-1.5 text-xs">
-            <span className="font-semibold text-[#151A23]">
+            <span className="font-semibold text-[#302044]">
               Specific Focus or Weak Skill to Target (optional)
             </span>
             <input
@@ -209,11 +209,11 @@ export default function ProjectStudioPage() {
               value={learningGoal}
               onChange={(e) => setLearningGoal(e.target.value)}
               placeholder="e.g., Practice I²C bus recovery and document fault-injection tests"
-              className="w-full rounded-md border border-[#151A23]/20 px-3 py-2 text-xs bg-white"
+              className="w-full rounded-md border border-[#302044]/20 px-3 py-2 text-xs bg-white"
             />
           </label>
 
-          <div className="rounded-md border border-[#E8B56A]/60 bg-[#E8B56A]/15 p-3.5 text-xs text-[#151A23] flex items-start gap-2.5">
+          <div className="rounded-md border border-[#E8B56A]/60 bg-[#E8B56A]/15 p-3.5 text-xs text-[#302044] flex items-start gap-2.5">
             <ShieldAlert className="w-4 h-4 text-[#92400E] shrink-0 mt-0.5" />
             <span>
               Safety Guardrail: All projects are constrained to safe 3.3V–5V logic or browser/local execution—no mains electricity, hazardous chemicals, or risky fabrication.
@@ -225,7 +225,7 @@ export default function ProjectStudioPage() {
           <button
             type="submit"
             disabled={generating}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#101A2C] text-white text-xs font-semibold hover:bg-[#243449] disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[#673AB7] text-white text-xs font-semibold hover:bg-[#4B238B] disabled:opacity-60 cursor-pointer"
           >
             {generating ? (
               <>
@@ -234,7 +234,7 @@ export default function ProjectStudioPage() {
               </>
             ) : (
               <>
-                <Hammer className="w-4 h-4 text-[#14B8A6]" />
+                <Hammer className="w-4 h-4 text-[#EDE4FF]" />
                 Generate &amp; Open Project Studio
               </>
             )}
@@ -243,13 +243,13 @@ export default function ProjectStudioPage() {
 
         {/* Active & Saved Projects */}
         <div className="lg:col-span-5 space-y-4">
-          <h2 className="font-display text-lg font-bold text-[#151A23]">
+          <h2 className="font-display text-lg font-bold text-[#302044]">
             Your Projects ({state.projects.length})
           </h2>
 
           {state.projects.length === 0 ? (
-            <div className="rounded-lg border border-[#151A23]/12 bg-white p-6 text-xs text-[#151A23]/75 space-y-2">
-              <p className="font-semibold text-[#151A23]">No active projects yet.</p>
+            <div className="rounded-lg border border-[#302044]/12 bg-white p-6 text-xs text-[#302044]/75 space-y-2">
+              <p className="font-semibold text-[#302044]">No active projects yet.</p>
               <p>
                 Configure your constraints on the left to generate a feasible, milestone-tracked build.
               </p>
@@ -261,34 +261,34 @@ export default function ProjectStudioPage() {
                 return (
                   <div
                     key={proj.projectId}
-                    className="rounded-lg border border-[#151A23]/12 bg-white p-5 space-y-3"
+                    className="rounded-lg border border-[#302044]/12 bg-white p-5 space-y-3"
                   >
-                    <div className="flex items-center justify-between text-xs text-[#151A23]/65">
+                    <div className="flex items-center justify-between text-xs text-[#302044]/65">
                       <span>{proj.careerId}</span>
                       <span className="font-mono-tabular">
                         {proj.durationDays}d · Budget: {proj.budgetTier}
                       </span>
                     </div>
-                    <h3 className="font-display text-base font-bold text-[#151A23]">
+                    <h3 className="font-display text-base font-bold text-[#302044]">
                       {proj.title}
                     </h3>
                     <div className="space-y-1">
                       <div className="flex justify-between text-xs">
-                        <span className="text-[#151A23]/70">Verified Task Progress</span>
-                        <span className="font-mono-tabular font-semibold text-[#0F766E]">
+                        <span className="text-[#302044]/70">Verified Task Progress</span>
+                        <span className="font-mono-tabular font-semibold text-[#673AB7]">
                           {progress}%
                         </span>
                       </div>
-                      <div className="h-2 rounded-full bg-[#151A23]/10 overflow-hidden">
+                      <div className="h-2 rounded-full bg-[#302044]/10 overflow-hidden">
                         <div
-                          className="h-full bg-[#0F766E] transition-all"
+                          className="h-full bg-[#673AB7] transition-all"
                           style={{ width: `${progress}%` }}
                         />
                       </div>
                     </div>
                     <Link
                       href={`/studio/${proj.projectId}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F766E] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#673AB7] hover:underline"
                     >
                       Enter Execution Workspace
                       <ArrowRight className="w-3.5 h-3.5" />

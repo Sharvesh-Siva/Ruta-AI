@@ -18,8 +18,8 @@ const STATUS_STYLE: Record<
 > = {
   Unassessed: {
     fill: '#FFFFFF',
-    stroke: '#94A3B8',
-    text: '#475569',
+    stroke: '#9A7FD1',
+    text: '#302044',
     badgeText: 'Unassessed',
   },
   Developing: {
@@ -29,14 +29,14 @@ const STATUS_STYLE: Record<
     badgeText: 'Developing',
   },
   Demonstrated: {
-    fill: '#D8F3EA',
-    stroke: '#0F766E',
-    text: '#0F766E',
+    fill: '#EDE4FF',
+    stroke: '#673AB7',
+    text: '#4B238B',
     badgeText: 'Demonstrated',
   },
   'Strong Evidence': {
-    fill: '#101A2C',
-    stroke: '#14B8A6',
+    fill: '#4B238B',
+    stroke: '#7E57C2',
     text: '#FFFFFF',
     badgeText: 'Strong Evidence',
   },
@@ -59,10 +59,10 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-semibold text-[#151A23]">
+          <h2 className="text-lg font-semibold text-[#302044]">
             Skill Dependency Landscape
           </h2>
-          <p className="text-xs text-[#151A23]/70">
+          <p className="text-xs text-[#302044]/70">
             Provisional estimates (0–100) linked to evidence records. Select any node to inspect prerequisites and gap reasoning.
           </p>
         </div>
@@ -70,7 +70,7 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
         <div
           role="group"
           aria-label="Skill visualization view mode"
-          className="inline-flex items-center p-1 bg-[#151A23]/5 rounded-md border border-[#151A23]/10"
+          className="inline-flex items-center p-1 bg-[#EDE4FF]/70 rounded-md border border-[#302044]/12"
         >
           <button
             type="button"
@@ -78,8 +78,8 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
             aria-pressed={viewMode === 'graph'}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               viewMode === 'graph'
-                ? 'bg-white text-[#151A23] shadow-xs'
-                : 'text-[#151A23]/70 hover:text-[#151A23]'
+                ? 'bg-white text-[#302044] shadow-xs'
+                : 'text-[#302044]/70 hover:text-[#302044]'
             }`}
           >
             <GitBranch className="w-3.5 h-3.5" />
@@ -91,8 +91,8 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
             aria-pressed={viewMode === 'table'}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               viewMode === 'table'
-                ? 'bg-white text-[#151A23] shadow-xs'
-                : 'text-[#151A23]/70 hover:text-[#151A23]'
+                ? 'bg-white text-[#302044] shadow-xs'
+                : 'text-[#302044]/70 hover:text-[#302044]'
             }`}
           >
             <Table2 className="w-3.5 h-3.5" />
@@ -103,7 +103,7 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
 
       {viewMode === 'graph' ? (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-          <div className="lg:col-span-2 rounded-lg border border-[#151A23]/12 bg-white p-4 overflow-x-auto">
+          <div className="lg:col-span-2 rounded-lg border border-[#302044]/12 bg-white p-4 overflow-x-auto">
             <svg
               viewBox="0 0 1000 420"
               className="w-full min-w-[600px] h-auto"
@@ -120,7 +120,7 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#7E57C2" />
                 </marker>
               </defs>
 
@@ -136,7 +136,7 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
                       y1={pre.graphPos.y + 34}
                       x2={skill.graphPos.x - 10}
                       y2={skill.graphPos.y + 34}
-                      stroke="#CBD5E1"
+                      stroke="#D1C4E9"
                       strokeWidth="2"
                       markerEnd="url(#arrow-link)"
                     />
@@ -173,7 +173,7 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
                       height="84"
                       rx="8"
                       fill={style.fill}
-                      stroke={isSelected ? '#101A2C' : style.stroke}
+                      stroke={isSelected ? '#24143D' : style.stroke}
                       strokeWidth={isSelected ? 3 : 1.75}
                     />
                     <text
@@ -221,23 +221,23 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
 
           {/* Selected Node Detail Inspector */}
           {activeDef && (
-            <div className="rounded-lg border border-[#151A23]/12 bg-white p-5 flex flex-col justify-between gap-4">
+            <div className="rounded-lg border border-[#302044]/12 bg-white p-5 flex flex-col justify-between gap-4">
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs text-[#151A23]/65">
+                <div className="flex items-center justify-between text-xs text-[#302044]/65">
                   <span>{activeSnap?.status ?? 'Unassessed'}</span>
                   <span className="font-mono-tabular">
                     Est. {activeSnap?.currentLevel ?? 0} / Target {activeDef.targetLevel}
                   </span>
                 </div>
-                <h3 className="text-base font-semibold text-[#151A23]">
+                <h3 className="text-base font-semibold text-[#302044]">
                   {activeDef.name}
                 </h3>
-                <p className="text-xs text-[#151A23]/80 leading-relaxed">
+                <p className="text-xs text-[#302044]/80 leading-relaxed">
                   {activeDef.definition}
                 </p>
 
                 {activePrio?.needsReassessment && (
-                  <div className="p-3 rounded-md bg-[#E8B56A]/25 border border-[#E8B56A] text-xs text-[#151A23] flex items-start gap-2">
+                  <div className="p-3 rounded-md bg-[#E8B56A]/25 border border-[#E8B56A] text-xs text-[#302044] flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[#92400E]" />
                     <span>
                       Low evidence confidence ({activePrio.confidence}%). Complete an assessment before relying on this estimate.
@@ -245,21 +245,27 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
                   </div>
                 )}
 
-                <div className="pt-2 border-t border-[#151A23]/10 space-y-1.5 text-xs">
+                {activeSnap?.hasConflict && activeSnap.conflictNotice && (
+                  <div className="p-3 rounded-md bg-[#EDE4FF] border border-[#673AB7]/35 text-xs text-[#302044]">
+                    {activeSnap.conflictNotice}
+                  </div>
+                )}
+
+                <div className="pt-2 border-t border-[#302044]/10 space-y-1.5 text-xs">
                   <div className="flex justify-between">
-                    <span className="text-[#151A23]/65">Priority Score (P_i)</span>
+                    <span className="text-[#302044]/65">Priority Score (P_i)</span>
                     <span className="font-mono-tabular font-semibold">
                       {activePrio?.priorityScore ?? 0}/100
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#151A23]/65">Evidence Entries</span>
+                    <span className="text-[#302044]/65">Evidence Entries</span>
                     <span className="font-mono-tabular font-semibold">
                       {activeSnap?.evidenceCount ?? 0}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#151A23]/65">Prerequisites</span>
+                    <span className="text-[#302044]/65">Prerequisites</span>
                     <span className="text-right">
                       {activeDef.prerequisites.length > 0
                         ? activeDef.prerequisites.join(', ')
@@ -271,19 +277,19 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
 
               <Link
                 href={`/skills/${activeDef.id}`}
-                className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-md bg-[#101A2C] text-white text-xs font-semibold hover:bg-[#243449] transition-colors"
+                className="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-md bg-[#673AB7] text-white text-xs font-semibold hover:bg-[#4B238B] transition-colors"
               >
-                Inspect Evidence & History
+                Inspect Evidence &amp; History
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           )}
         </div>
       ) : (
-        <div className="rounded-lg border border-[#151A23]/12 bg-white overflow-x-auto">
+        <div className="rounded-lg border border-[#302044]/12 bg-white overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b border-[#151A23]/10 text-xs text-[#151A23]/65">
+              <tr className="border-b border-[#302044]/10 text-xs text-[#302044]/65">
                 <th className="py-3 px-4 font-semibold">Skill</th>
                 <th className="py-3 px-4 font-semibold">Status</th>
                 <th className="py-3 px-4 font-semibold">Estimate / Target</th>
@@ -293,13 +299,13 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
                 <th className="py-3 px-4 font-semibold text-right">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#151A23]/8">
+            <tbody className="divide-y divide-[#302044]/8">
               {defs.map((skill) => {
                 const snap = snapMap.get(skill.id);
                 const prio = prioMap.get(skill.id);
                 return (
-                  <tr key={skill.id} className="hover:bg-[#F4F2ED]/60">
-                    <td className="py-3 px-4 font-medium text-[#151A23]">
+                  <tr key={skill.id} className="hover:bg-[#F7F3FF]">
+                    <td className="py-3 px-4 font-medium text-[#302044]">
                       {skill.name}
                     </td>
                     <td className="py-3 px-4 text-xs">
@@ -314,7 +320,7 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
                     <td className="py-3 px-4 font-mono-tabular font-semibold">
                       {prio?.priorityScore ?? 0}
                     </td>
-                    <td className="py-3 px-4 text-xs text-[#151A23]/70">
+                    <td className="py-3 px-4 text-xs text-[#302044]/70">
                       {skill.prerequisites.length > 0
                         ? skill.prerequisites
                             .map((id) => defs.find((d) => d.id === id)?.shortName ?? id)
@@ -324,7 +330,7 @@ export function SkillLandscape({ careerId, snapshots, priorities }: Props) {
                     <td className="py-3 px-4 text-right">
                       <Link
                         href={`/skills/${skill.id}`}
-                        className="text-xs font-semibold text-[#0F766E] hover:underline"
+                        className="text-xs font-semibold text-[#673AB7] hover:underline"
                       >
                         Inspect
                       </Link>

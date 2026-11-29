@@ -53,7 +53,10 @@ import {
   rebuildAllSkillSnapshots,
 } from '@/lib/engines/evidence-engine';
 import { computeSkillPriorities } from '@/lib/engines/prioritisation-engine';
-import { generateAdaptedRoadmap } from '@/lib/engines/roadmap-engine';
+import {
+  generateAdaptedRoadmap,
+  recalculateRoadmapLocks,
+} from '@/lib/engines/roadmap-engine';
 import { applyTaskEvaluationToProject } from '@/lib/engines/project-engine';
 import { getSkillsForCareer } from '@/lib/data/skills';
 
@@ -667,9 +670,10 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
   const updateRoadmapItemStatus = useCallback(
     async (itemId: string, status: RoadmapItem['status']) => {
       const nowIso = new Date().toISOString();
-      const nextRoadmap = state.roadmap.map((item) =>
+      const updatedItems = state.roadmap.map((item) =>
         item.itemId === itemId ? { ...item, status, updatedAt: nowIso } : item
       );
+      const nextRoadmap = recalculateRoadmapLocks(updatedItems, state.skills);
       const nextState: WorkspaceState = {
         ...state,
         roadmap: nextRoadmap,

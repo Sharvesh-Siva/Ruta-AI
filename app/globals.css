@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --ruta-canvas: #F4F2ED;
-  --ruta-canvas-deep: #EAE6DF;
-  --ruta-ink: #151A23;
-  --ruta-midnight: #0E1726;
-  --ruta-midnight-elevated: #142034;
-  --ruta-teal: #14B8A6;
-  --ruta-teal-accessible: #0F766E;
-  --ruta-muted-teal: #D8F3EA;
-  --ruta-slate: #243449;
+  --ruta-canvas: #F7F3FF;
+  --ruta-canvas-deep: #EDE4FF;
+  --ruta-ink: #302044;
+  --ruta-midnight: #24143D;
+  --ruta-midnight-elevated: #4B238B;
+  --ruta-teal: #7E57C2;
+  --ruta-teal-accessible: #673AB7;
+  --ruta-muted-teal: #EDE4FF;
+  --ruta-slate: #4B238B;
   --ruta-amber: #E8B56A;
   --ruta-white: #FFFFFF;
 }
@@ -49,20 +49,20 @@ h1, h2, h3, .font-display {
 /* Architectural editorial grid textures */
 .editorial-paper-grid {
   background-image:
-    linear-gradient(to right, rgba(21, 26, 35, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(21, 26, 35, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(48, 32, 68, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 32, 68, 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .technical-blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 :focus-visible {
-  outline: 2px solid #0F766E;
+  outline: 2px solid #673AB7;
   outline-offset: 2px;
 }
 

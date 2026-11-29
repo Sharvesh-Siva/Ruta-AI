@@ -37,15 +37,15 @@ export default function CareerPassportPage() {
   return (
     <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#151A23]/10 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#302044]/12 pb-6">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-medium text-[#0F766E]">
+          <p className="text-xs font-medium text-[#673AB7]">
             Career Passport · Evidence-Backed Record
           </p>
-          <h1 className="font-display text-3xl font-bold text-[#151A23]">
+          <h1 className="font-display text-3xl font-bold text-[#302044]">
             Provenance-Linked Competency Record
           </h1>
-          <p className="text-sm text-[#151A23]/75">
+          <p className="text-sm text-[#302044]/75">
             Every skill level and project claim links directly to its underlying simulation attempt, deliverable, or self-report. Ruta AI does not fabricate certificates or external verification.
           </p>
         </div>
@@ -54,14 +54,14 @@ export default function CareerPassportPage() {
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-[#151A23]/20 bg-white text-xs font-semibold text-[#151A23] hover:border-[#151A23]/40 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-[#302044]/20 bg-white text-xs font-semibold text-[#302044] hover:border-[#673AB7] cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             {exportSuccess ? 'Exported JSON' : 'Export Passport JSON'}
           </button>
           <Link
             href="/opportunities"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#101A2C] text-white text-xs font-semibold hover:bg-[#243449]"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#673AB7] text-white text-xs font-semibold hover:bg-[#4B238B]"
           >
             Match to Job Description
             <ArrowRight className="w-3.5 h-3.5" />
@@ -70,14 +70,14 @@ export default function CareerPassportPage() {
       </div>
 
       {/* Privacy Default Banner */}
-      <div className="rounded-lg border border-[#151A23]/12 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-lg border border-[#302044]/12 bg-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3 text-xs">
-          <Lock className="w-4 h-4 text-[#0F766E] shrink-0 mt-0.5" />
+          <Lock className="w-4 h-4 text-[#673AB7] shrink-0 mt-0.5" />
           <div>
-            <p className="font-semibold text-[#151A23]">
+            <p className="font-semibold text-[#302044]">
               Privacy Setting: {state.profile?.passportVisibility === 'summary-export' ? 'Summary Export Enabled' : 'Private by Default'}
             </p>
-            <p className="text-[#151A23]/70 mt-0.5">
+            <p className="text-[#302044]/70 mt-0.5">
               Raw assessment drafts and reflection notes are never exposed publicly.
             </p>
           </div>
@@ -90,7 +90,7 @@ export default function CareerPassportPage() {
                 state.profile?.passportVisibility === 'private' ? 'summary-export' : 'private'
               )
             }
-            className="px-3.5 py-2 rounded-md border border-[#151A23]/20 text-xs font-medium text-[#151A23] hover:bg-[#F4F2ED] cursor-pointer shrink-0"
+            className="px-3.5 py-2 rounded-md border border-[#302044]/20 text-xs font-medium text-[#302044] hover:bg-[#EDE4FF]/60 cursor-pointer shrink-0"
           >
             Switch to {state.profile.passportVisibility === 'private' ? 'Summary Export' : 'Private'}
           </button>
@@ -99,16 +99,16 @@ export default function CareerPassportPage() {
 
       {/* Demonstrated vs Developing Summary */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-lg border border-[#151A23]/12 bg-white p-6 space-y-4">
-          <h2 className="font-display text-lg font-bold text-[#151A23]">
+        <div className="rounded-lg border border-[#302044]/12 bg-white p-6 space-y-4">
+          <h2 className="font-display text-lg font-bold text-[#302044]">
             Demonstrated &amp; Strong Evidence ({demonstratedSkills.length})
           </h2>
           {demonstratedSkills.length === 0 ? (
-            <p className="text-xs text-[#151A23]/70">
+            <p className="text-xs text-[#302044]/70">
               No skills have reached Demonstrated status yet. Complete a Simulation Lab scenario or Project Studio deliverable to earn assessed/applied evidence.
             </p>
           ) : (
-            <ul className="divide-y divide-[#151A23]/10 text-xs">
+            <ul className="divide-y divide-[#302044]/10 text-xs">
               {demonstratedSkills.map((s) => {
                 const def = getSkillById(s.skillId);
                 return (
@@ -116,15 +116,15 @@ export default function CareerPassportPage() {
                     <div>
                       <Link
                         href={`/skills/${s.skillId}`}
-                        className="font-semibold text-[#151A23] hover:underline"
+                        className="font-semibold text-[#302044] hover:underline"
                       >
                         {def?.name ?? s.skillId}
                       </Link>
-                      <div className="text-[#151A23]/60 mt-0.5">
+                      <div className="text-[#302044]/60 mt-0.5">
                         {s.status} · {s.evidenceCount} record(s) · {s.confidence}% confidence
                       </div>
                     </div>
-                    <span className="font-mono-tabular font-semibold text-[#0F766E]">
+                    <span className="font-mono-tabular font-semibold text-[#673AB7]">
                       {s.currentLevel}/100 est.
                     </span>
                   </li>
@@ -134,16 +134,16 @@ export default function CareerPassportPage() {
           )}
         </div>
 
-        <div className="rounded-lg border border-[#151A23]/12 bg-white p-6 space-y-4">
-          <h2 className="font-display text-lg font-bold text-[#151A23]">
+        <div className="rounded-lg border border-[#302044]/12 bg-white p-6 space-y-4">
+          <h2 className="font-display text-lg font-bold text-[#302044]">
             Skills in Development ({developingSkills.length})
           </h2>
           {developingSkills.length === 0 ? (
-            <p className="text-xs text-[#151A23]/70">
+            <p className="text-xs text-[#302044]/70">
               No skills currently in Developing state.
             </p>
           ) : (
-            <ul className="divide-y divide-[#151A23]/10 text-xs">
+            <ul className="divide-y divide-[#302044]/10 text-xs">
               {developingSkills.map((s) => {
                 const def = getSkillById(s.skillId);
                 return (
@@ -151,15 +151,15 @@ export default function CareerPassportPage() {
                     <div>
                       <Link
                         href={`/skills/${s.skillId}`}
-                        className="font-semibold text-[#151A23] hover:underline"
+                        className="font-semibold text-[#302044] hover:underline"
                       >
                         {def?.name ?? s.skillId}
                       </Link>
-                      <div className="text-[#151A23]/60 mt-0.5">
+                      <div className="text-[#302044]/60 mt-0.5">
                         {s.evidenceCount} record(s) · {s.confidence}% confidence
                       </div>
                     </div>
-                    <span className="font-mono-tabular text-[#151A23]">
+                    <span className="font-mono-tabular text-[#302044]">
                       {s.currentLevel}/100 est.
                     </span>
                   </li>
@@ -172,25 +172,25 @@ export default function CareerPassportPage() {
 
       {/* Project Artifacts Summary */}
       <section className="space-y-4">
-        <h2 className="font-display text-xl font-bold text-[#151A23]">
+        <h2 className="font-display text-xl font-bold text-[#302044]">
           Project Evidence &amp; Deliverables ({state.projects.length})
         </h2>
         {state.projects.length === 0 ? (
-          <div className="rounded-lg border border-[#151A23]/12 bg-white p-6 text-xs text-[#151A23]/70">
+          <div className="rounded-lg border border-[#302044]/12 bg-white p-6 text-xs text-[#302044]/70">
             No project deliverables recorded yet. Start a constrained build in Project Studio.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {state.projects.map((p) => (
-              <div key={p.projectId} className="rounded-lg border border-[#151A23]/12 bg-white p-5 space-y-3">
-                <div className="flex items-center justify-between text-xs text-[#151A23]/65">
+              <div key={p.projectId} className="rounded-lg border border-[#302044]/12 bg-white p-5 space-y-3">
+                <div className="flex items-center justify-between text-xs text-[#302044]/65">
                   <span>{p.careerId}</span>
                   <span className="font-mono-tabular">
                     {calculateProjectProgress(p.tasks)}% verified
                   </span>
                 </div>
-                <h3 className="font-display text-base font-bold text-[#151A23]">{p.title}</h3>
-                <ul className="space-y-1 text-xs text-[#151A23]/80">
+                <h3 className="font-display text-base font-bold text-[#302044]">{p.title}</h3>
+                <ul className="space-y-1 text-xs text-[#302044]/80">
                   {p.tasks
                     .filter((t) => t.status === 'completed')
                     .map((t) => (
@@ -201,7 +201,7 @@ export default function CareerPassportPage() {
                 </ul>
                 <Link
                   href={`/studio/${p.projectId}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F766E] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#673AB7] hover:underline"
                 >
                   Open Project Record
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -212,14 +212,56 @@ export default function CareerPassportPage() {
         )}
       </section>
 
+      {/* Historical Simulation Assessments */}
+      <section className="space-y-4">
+        <h2 className="font-display text-xl font-bold text-[#302044]">
+          Simulation Assessment History ({state.assessments.length})
+        </h2>
+        {state.assessments.length === 0 ? (
+          <div className="rounded-lg border border-[#302044]/12 bg-white p-6 text-xs text-[#302044]/70">
+            No simulation attempts recorded yet. Complete a Career Trial or Simulation Lab challenge.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {state.assessments.map((asm) => (
+              <div
+                key={asm.assessmentId}
+                className="rounded-lg border border-[#302044]/12 bg-white p-5 space-y-2 text-xs"
+              >
+                <div className="flex items-center justify-between text-[#302044]/65">
+                  <span>
+                    {asm.careerId} · Attempt #{asm.attemptNumber} ({asm.evaluationMode === 'ai' ? 'AI Rubric' : 'Fallback Heuristic'})
+                  </span>
+                  <span className="font-mono-tabular font-semibold text-[#673AB7]">
+                    {asm.deterministicScore}/100
+                  </span>
+                </div>
+                <p className="text-[#302044]/85 line-clamp-2">
+                  {asm.evaluatorOutput.overallFeedback}
+                </p>
+                <div className="flex items-center justify-between pt-1 text-[11px] text-[#302044]/60">
+                  <span>Rubric {asm.rubricVersion} · {new Date(asm.createdAt).toLocaleDateString()}</span>
+                  <Link
+                    href={`/lab/${asm.simulationId}`}
+                    className="font-semibold text-[#673AB7] hover:underline"
+                  >
+                    Re-open Lab
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Immutable Evidence Timeline */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h2 className="font-display text-xl font-bold text-[#151A23]">
+          <h2 className="font-display text-xl font-bold text-[#302044]">
             Immutable Evidence Timeline ({filteredEvidence.length})
           </h2>
 
-          <div className="inline-flex items-center p-1 bg-white rounded-md border border-[#151A23]/12">
+          <div className="inline-flex items-center p-1 bg-white rounded-md border border-[#302044]/12">
             {(['all', 'assessed', 'applied', 'self-reported'] as const).map((t) => (
               <button
                 key={t}
@@ -227,8 +269,8 @@ export default function CareerPassportPage() {
                 onClick={() => setFilterType(t)}
                 className={`px-3 py-1.5 text-xs font-medium rounded capitalize cursor-pointer ${
                   filterType === t
-                    ? 'bg-[#101A2C] text-white'
-                    : 'text-[#151A23]/70 hover:text-[#151A23]'
+                    ? 'bg-[#673AB7] text-white'
+                    : 'text-[#302044]/70 hover:text-[#302044]'
                 }`}
               >
                 {t}
@@ -238,18 +280,18 @@ export default function CareerPassportPage() {
         </div>
 
         {filteredEvidence.length === 0 ? (
-          <div className="rounded-lg border border-[#151A23]/12 bg-white p-6 text-xs text-[#151A23]/70">
+          <div className="rounded-lg border border-[#302044]/12 bg-white p-6 text-xs text-[#302044]/70">
             No ledger entries match this provenance filter.
           </div>
         ) : (
-          <div className="rounded-lg border border-[#151A23]/12 bg-white divide-y divide-[#151A23]/10">
+          <div className="rounded-lg border border-[#302044]/12 bg-white divide-y divide-[#302044]/10">
             {filteredEvidence.map((ev) => {
               const skillDef = getSkillById(ev.skillId);
               return (
                 <div key={ev.evidenceId} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#151A23]/65">
-                      <span className="font-semibold capitalize text-[#0F766E]">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#302044]/65">
+                      <span className="font-semibold capitalize text-[#673AB7]">
                         {ev.sourceType}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -257,19 +299,19 @@ export default function CareerPassportPage() {
                       <span aria-hidden="true">·</span>
                       <span>{new Date(ev.createdAt).toLocaleString()}</span>
                     </div>
-                    <div className="text-sm font-semibold text-[#151A23]">
+                    <div className="text-sm font-semibold text-[#302044]">
                       {ev.originLabel}
                     </div>
-                    <p className="text-xs text-[#151A23]/75">{ev.excerpt}</p>
-                    <p className="text-[11px] text-[#151A23]/55">
+                    <p className="text-xs text-[#302044]/75">{ev.excerpt}</p>
+                    <p className="text-[11px] text-[#302044]/55">
                       Assessor: {ev.assessor} · Ref: {ev.referenceId}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <div className="font-mono-tabular text-base font-bold text-[#151A23]">
+                    <div className="font-mono-tabular text-base font-bold text-[#302044]">
                       {ev.score}/100
                     </div>
-                    <div className="text-[11px] text-[#151A23]/55 font-mono-tabular">
+                    <div className="text-[11px] text-[#302044]/55 font-mono-tabular">
                       Conf {ev.confidence}%
                     </div>
                   </div>
@@ -279,8 +321,8 @@ export default function CareerPassportPage() {
           </div>
         )}
 
-        <div className="rounded-lg border border-[#151A23]/12 bg-[#F4F2ED] p-4 flex items-start gap-2.5 text-xs text-[#151A23]/75">
-          <ShieldCheck className="w-4 h-4 text-[#0F766E] shrink-0 mt-0.5" />
+        <div className="rounded-lg border border-[#302044]/12 bg-[#EDE4FF]/60 p-4 flex items-start gap-2.5 text-xs text-[#302044]/80">
+          <ShieldCheck className="w-4 h-4 text-[#673AB7] shrink-0 mt-0.5" />
           <span>
             Evidence Provenance Policy: &ldquo;Verified&rdquo; is reserved strictly for independent external validation and cannot be self-issued or generated by AI.
           </span>

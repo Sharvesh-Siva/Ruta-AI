@@ -119,9 +119,20 @@ ${safeText}
   });
 
   if (aiResult.ok && aiResult.data) {
+    const normSubmission = safeText.toLowerCase().replace(/\s+/g, ' ').trim();
+    const verifiedCriteria = aiResult.data.criterionScores.map((cs) => {
+      const q = cs.evidenceQuote.trim();
+      const normQ = q.toLowerCase().replace(/\s+/g, ' ').trim();
+      const validQuote = normQ.length >= 4 && normSubmission.includes(normQ);
+      return {
+        ...cs,
+        score0to4: Math.max(0, Math.min(4, Math.round(cs.score0to4))),
+        evidenceQuote: validQuote ? q : '',
+      };
+    });
     const score = calculateDeterministicWeightedScore(
       TASK_RUBRIC,
-      aiResult.data.criterionScores
+      verifiedCriteria
     );
     return NextResponse.json({
       evaluationMode: 'ai',

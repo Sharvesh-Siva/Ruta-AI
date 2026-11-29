@@ -15,13 +15,13 @@ export default function CareerTrialWorkspacePage() {
   if (!scenario) {
     return (
       <div className="max-w-lg mx-auto py-16 px-4 text-center space-y-4">
-        <h1 className="font-display text-2xl font-bold">Career Trial Not Found</h1>
-        <p className="text-sm text-[#151A23]/75">
+        <h1 className="font-display text-2xl font-bold text-[#302044]">Career Trial Not Found</h1>
+        <p className="text-sm text-[#302044]/75">
           Choose one of the three available trials in Career Crossroads.
         </p>
         <Link
           href="/crossroads"
-          className="inline-flex px-4 py-2 rounded-md bg-[#101A2C] text-white text-xs font-semibold"
+          className="inline-flex px-4 py-2 rounded-md bg-[#673AB7] text-white text-xs font-semibold hover:bg-[#4B238B]"
         >
           Back to Career Crossroads
         </Link>

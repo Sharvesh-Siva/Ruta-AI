@@ -68,23 +68,23 @@ export default function ProfileSettingsPage() {
 
   return (
     <div className="max-w-[960px] mx-auto px-4 sm:px-6 py-10 space-y-8">
-      <div className="space-y-2 border-b border-[#151A23]/10 pb-6">
-        <p className="text-xs font-medium text-[#0F766E]">
+      <div className="space-y-2 border-b border-[#302044]/12 pb-6">
+        <p className="text-xs font-medium text-[#673AB7]">
           Account, Demo Workspace &amp; Privacy Controls
         </p>
-        <h1 className="font-display text-3xl font-bold text-[#151A23]">
+        <h1 className="font-display text-3xl font-bold text-[#302044]">
           Profile &amp; Data Governance
         </h1>
       </div>
 
       {/* Authentication & Cloud Sync */}
-      <section className="rounded-lg border border-[#151A23]/12 bg-white p-6 space-y-4">
+      <section className="rounded-lg border border-[#302044]/12 bg-white p-6 space-y-4">
         <div className="flex items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="font-display text-lg font-bold text-[#151A23]">
+            <h2 className="font-display text-lg font-bold text-[#302044]">
               Authentication &amp; Firestore Persistence
             </h2>
-            <p className="text-xs text-[#151A23]/75">
+            <p className="text-xs text-[#302044]/75">
               {user
                 ? `Signed in as ${user.email} (${user.emailVerified ? 'Verified email' : 'Unverified'}) · Cloud sync: ${syncStatus}`
                 : 'Exploring locally without an account. Sign in with Google to save your evidence ledger privately in Firestore.'}
@@ -94,7 +94,7 @@ export default function ProfileSettingsPage() {
             <button
               type="button"
               onClick={signOut}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-[#151A23]/20 text-xs font-semibold text-[#151A23] hover:bg-[#F4F2ED] cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-[#302044]/20 text-xs font-semibold text-[#302044] hover:bg-[#EDE4FF]/60 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               Sign Out
@@ -104,9 +104,9 @@ export default function ProfileSettingsPage() {
               type="button"
               disabled={authBusy}
               onClick={handleSignIn}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#101A2C] text-white text-xs font-semibold hover:bg-[#243449] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#673AB7] text-white text-xs font-semibold hover:bg-[#4B238B] disabled:opacity-60 cursor-pointer"
             >
-              <LogIn className="w-3.5 h-3.5 text-[#14B8A6]" />
+              <LogIn className="w-3.5 h-3.5 text-[#EDE4FF]" />
               {authBusy ? 'Signing In...' : 'Sign In with Google'}
             </button>
           )}
@@ -118,20 +118,20 @@ export default function ProfileSettingsPage() {
           </p>
         )}
 
-        <p className="text-[11px] text-[#151A23]/60 border-t border-[#151A23]/10 pt-3">
+        <p className="text-[11px] text-[#302044]/60 border-t border-[#302044]/10 pt-3">
           Account authentication and password recovery are managed securely through Google Account sign-in. Firestore security rules restrict every document strictly to your verified UID.
         </p>
       </section>
 
       {/* Isolated Demo Mode Controls */}
-      <section className="rounded-lg border border-[#151A23]/12 bg-white p-6 space-y-4">
+      <section className="rounded-lg border border-[#302044]/12 bg-white p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="font-display text-lg font-bold text-[#151A23] flex items-center gap-2">
-              <Database className="w-4 h-4 text-[#0F766E]" />
+            <h2 className="font-display text-lg font-bold text-[#302044] flex items-center gap-2">
+              <Database className="w-4 h-4 text-[#673AB7]" />
               Sample Demo Workspace
             </h2>
-            <p className="text-xs text-[#151A23]/75">
+            <p className="text-xs text-[#302044]/75">
               Demo seed data runs in an isolated browser namespace so judges and guests can walk through the full loop without altering real user records.
             </p>
           </div>
@@ -141,7 +141,7 @@ export default function ProfileSettingsPage() {
               <button
                 type="button"
                 onClick={enterDemoMode}
-                className="px-4 py-2 rounded-md bg-[#D8F3EA] text-[#151A23] text-xs font-semibold hover:bg-[#D8F3EA]/80 cursor-pointer"
+                className="px-4 py-2 rounded-md bg-[#EDE4FF] text-[#302044] text-xs font-semibold hover:bg-[#EDE4FF]/80 cursor-pointer"
               >
                 Activate Demo Workspace
               </button>
@@ -150,7 +150,7 @@ export default function ProfileSettingsPage() {
                 <button
                   type="button"
                   onClick={resetDemoWorkspace}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#151A23]/20 text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-[#302044]/20 text-xs font-semibold cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Reset Demo Seed
@@ -158,7 +158,7 @@ export default function ProfileSettingsPage() {
                 <button
                   type="button"
                   onClick={exitDemoMode}
-                  className="px-3.5 py-2 rounded-md bg-[#101A2C] text-white text-xs font-semibold cursor-pointer"
+                  className="px-3.5 py-2 rounded-md bg-[#673AB7] text-white text-xs font-semibold hover:bg-[#4B238B] cursor-pointer"
                 >
                   Exit Demo Mode
                 </button>
@@ -169,30 +169,30 @@ export default function ProfileSettingsPage() {
       </section>
 
       {/* AI Disclosure & Data Retention / Deletion */}
-      <section className="rounded-lg border border-[#151A23]/12 bg-white p-6 space-y-5">
+      <section className="rounded-lg border border-[#302044]/12 bg-white p-6 space-y-5">
         <div className="space-y-1.5">
-          <h2 className="font-display text-lg font-bold text-[#151A23] flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#0F766E]" />
+          <h2 className="font-display text-lg font-bold text-[#302044] flex items-center gap-2">
+            <Shield className="w-4 h-4 text-[#673AB7]" />
             AI Disclosure &amp; Data Controls
           </h2>
-          <p className="text-xs text-[#151A23]/80 leading-relaxed">
+          <p className="text-xs text-[#302044]/80 leading-relaxed">
             Ruta AI uses server-side Gemini evaluation strictly for structured rubric feedback, constrained project scope adaptation, interview coaching, and pasted job-description parsing. Numeric scores, skill estimates, roadmap progression, and permissions are computed deterministically in application code. When AI is unavailable, non-AI deterministic heuristics run and are labeled transparently.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#151A23]/10">
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#302044]/10">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#151A23]/20 text-xs font-semibold text-[#151A23] hover:bg-[#F4F2ED] cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-[#302044]/20 text-xs font-semibold text-[#302044] hover:bg-[#EDE4FF]/60 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               Export All Workspace Data (JSON)
             </button>
             <Link
               href="/onboarding"
-              className="px-4 py-2 rounded-md border border-[#151A23]/20 text-xs font-semibold text-[#151A23] hover:bg-[#F4F2ED]"
+              className="px-4 py-2 rounded-md border border-[#302044]/20 text-xs font-semibold text-[#302044] hover:bg-[#EDE4FF]/60"
             >
               Edit Onboarding Constraints ({state.profile?.weeklyHours ?? 8}h/wk)
             </Link>
@@ -220,7 +220,7 @@ export default function ProfileSettingsPage() {
               <button
                 type="button"
                 onClick={() => setConfirmDelete(false)}
-                className="px-3 py-1.5 rounded border border-[#151A23]/20 text-xs cursor-pointer"
+                className="px-3 py-1.5 rounded border border-[#302044]/20 text-xs cursor-pointer"
               >
                 Cancel
               </button>
@@ -229,7 +229,7 @@ export default function ProfileSettingsPage() {
         </div>
 
         {deletedNotice && (
-          <p role="status" className="text-xs text-[#0F766E] font-medium">
+          <p role="status" className="text-xs text-[#673AB7] font-medium">
             All workspace records have been cleared.
           </p>
         )}

@@ -331,12 +331,28 @@ export const INTERVIEW_BANK: InterviewQuestion[] = [
     keySignals: ['timeout', 'watchdog', 'pull-up', 'oscilloscope', '9 clock', 'bus recovery', 'interrupt'],
   },
   {
+    id: 'int-emb-tech-2',
+    careerId: 'embedded-systems',
+    mode: 'technical',
+    prompt:
+      'A 3.3V microcontroller GPIO interrupt fires spuriously whenever an adjacent relay coil switches off, corrupting state machine counts. How do you distinguish ground bounce or inductive kickback from a firmware debounce defect, and how do you validate your fix?',
+    keySignals: ['flyback', 'decoupling', 'ground', 'debounce', 'oscilloscope', 'pull-up', 'verify'],
+  },
+  {
     id: 'int-emb-beh-1',
     careerId: 'embedded-systems',
     mode: 'behavioral',
     prompt:
       'Tell me about a time a hardware or lab prototype did not work as expected on the first try. How did you isolate the problem systematically instead of changing multiple variables at once?',
     keySignals: ['isolate', 'one variable', 'measure', 'hypothesis', 'root cause', 'verify'],
+  },
+  {
+    id: 'int-emb-beh-2',
+    careerId: 'embedded-systems',
+    mode: 'behavioral',
+    prompt:
+      'Describe a situation where you lacked expensive test equipment (like a high-speed logic analyzer) and had to improvise a safe, deterministic way to observe what your firmware or circuit was doing.',
+    keySignals: ['telemetry', 'serial', 'gpio', 'timestamp', 'constraint', 'measure', 'verify'],
   },
   {
     id: 'int-swe-tech-1',
@@ -347,12 +363,28 @@ export const INTERVIEW_BANK: InterviewQuestion[] = [
     keySignals: ['idempotency', 'unique constraint', 'transaction', 'state machine', 'retry', 'dead-letter'],
   },
   {
+    id: 'int-swe-tech-2',
+    careerId: 'software-engineer',
+    mode: 'technical',
+    prompt:
+      'An API endpoint starts returning sporadic 504 timeouts under peak load after adding a third-party enrichment call inside a database transaction. Explain the failure cascade and how you redesign the transaction boundary.',
+    keySignals: ['connection pool', 'lock', 'timeout', 'transaction', 'async', 'queue', 'circuit breaker'],
+  },
+  {
     id: 'int-swe-beh-1',
     careerId: 'software-engineer',
     mode: 'behavioral',
     prompt:
       'Describe a bug you tracked down where your initial assumption about the cause turned out to be wrong. What evidence changed your mind and what test did you add afterward?',
     keySignals: ['assumption', 'trace', 'evidence', 'log', 'regression test', 'learned'],
+  },
+  {
+    id: 'int-swe-beh-2',
+    careerId: 'software-engineer',
+    mode: 'behavioral',
+    prompt:
+      'Tell me about a trade-off you made between shipping a feature quickly and protecting system invariants or test coverage. How did you document and mitigate the risk?',
+    keySignals: ['invariant', 'trade-off', 'test', 'guardrail', 'monitor', 'rollback'],
   },
   {
     id: 'int-data-tech-1',
@@ -363,11 +395,27 @@ export const INTERVIEW_BANK: InterviewQuestion[] = [
     keySignals: ['segment', 'version', 'platform', 'backend', 'denominator', 'sanity check', 'caveat'],
   },
   {
+    id: 'int-data-tech-2',
+    careerId: 'data-analyst',
+    mode: 'technical',
+    prompt:
+      'Overall average order value increased 9% this month, yet every individual customer tier shows a 2% decline. Explain how Simpson’s paradox or cohort mix shift causes this and how you present it clearly.',
+    keySignals: ['mix shift', 'simpson', 'cohort', 'weight', 'denominator', 'segment', 'caveat'],
+  },
+  {
     id: 'int-data-beh-1',
     careerId: 'data-analyst',
     mode: 'behavioral',
     prompt:
       'Tell me about a time you had to communicate uncertainty or data limitations to someone who wanted a quick definitive answer.',
     keySignals: ['limitation', 'sample', 'confounder', 'caveat', 'next step', 'decision'],
+  },
+  {
+    id: 'int-data-beh-2',
+    careerId: 'data-analyst',
+    mode: 'behavioral',
+    prompt:
+      'Describe a time when you caught a silent data quality or SQL join error before a report went out. What reconciliation check revealed the discrepancy?',
+    keySignals: ['join', 'duplicate', 'null', 'reconcile', 'row count', 'sanity check', 'verify'],
   },
 ];

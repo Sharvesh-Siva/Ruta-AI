@@ -128,14 +128,28 @@ Rules:
   });
 
   if (aiResult.ok && aiResult.data) {
+    const normAnswer = safeAnswer.toLowerCase().replace(/\s+/g, ' ').trim();
+    const verifiedCriteria = aiResult.data.criterionScores.map((cs) => {
+      const q = cs.evidenceQuote.trim();
+      const normQ = q.toLowerCase().replace(/\s+/g, ' ').trim();
+      const validQuote = normQ.length >= 4 && normAnswer.includes(normQ);
+      return {
+        ...cs,
+        score0to4: Math.max(0, Math.min(4, Math.round(cs.score0to4))),
+        evidenceQuote: validQuote ? q : '',
+      };
+    });
     const score = calculateDeterministicWeightedScore(
       INTERVIEW_RUBRIC,
-      aiResult.data.criterionScores
+      verifiedCriteria
     );
     return NextResponse.json({
       evaluationMode: 'ai',
       deterministicScore: score,
-      feedbackOutput: aiResult.data,
+      feedbackOutput: {
+        ...aiResult.data,
+        criterionScores: verifiedCriteria,
+      },
     });
   }
 

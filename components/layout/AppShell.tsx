@@ -57,13 +57,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div
         className={`min-h-screen flex flex-col ${
           isDarkWorkspace
-            ? 'bg-[#0E1726] text-white'
-            : 'bg-[#F4F2ED] text-[#151A23]'
+            ? 'bg-[#24143D] text-white'
+            : 'bg-[#F7F3FF] text-[#302044]'
         }`}
       >
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0E1726] focus:text-white focus:rounded"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#4B238B] focus:text-white focus:rounded"
         >
           Skip to main content
         </a>
@@ -72,17 +72,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <header
           className={`border-b transition-colors ${
             isDarkWorkspace
-              ? 'border-white/12 bg-[#0E1726]'
-              : 'border-[#151A23]/12 bg-[#F4F2ED]'
+              ? 'border-white/16 bg-[#24143D]'
+              : 'border-white/16 bg-[#4B238B] text-white'
           }`}
         >
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[68px] flex items-center justify-between gap-8">
             {/* Zone 1: Single text element wordmark */}
             <Link
               href="/"
-              className={`font-serif-editorial text-xl font-semibold tracking-tight whitespace-nowrap shrink-0 ${
-                isDarkWorkspace ? 'text-white' : 'text-[#151A23]'
-              }`}
+              className="font-serif-editorial text-xl font-semibold tracking-tight whitespace-nowrap shrink-0 text-white"
             >
               Ruta AI
             </Link>
@@ -101,12 +99,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     aria-current={active ? 'page' : undefined}
                     className={`py-1.5 border-b-2 transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? isDarkWorkspace
-                          ? 'border-[#14B8A6] text-white font-semibold'
-                          : 'border-[#0F766E] text-[#151A23] font-semibold'
-                        : isDarkWorkspace
-                          ? 'border-transparent text-white/70 hover:text-white hover:border-white/30'
-                          : 'border-transparent text-[#151A23]/70 hover:text-[#151A23] hover:border-[#151A23]/30'
+                        ? 'border-[#EDE4FF] text-white font-semibold'
+                        : 'border-transparent text-[#E4D7FF]/80 hover:text-white hover:border-white/40'
                     }`}
                   >
                     {item.label}
@@ -119,11 +113,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-3 shrink-0">
               <Link
                 href="/profile"
-                className={`hidden sm:inline-flex items-center px-4 py-2 text-xs font-semibold tracking-tight transition-colors whitespace-nowrap shrink-0 ${
-                  isDarkWorkspace
-                    ? 'bg-[#14B8A6] text-[#0E1726] hover:bg-[#14B8A6]/90'
-                    : 'bg-[#151A23] text-[#F4F2ED] hover:bg-[#243449]'
-                }`}
+                className="hidden sm:inline-flex items-center px-4 py-2 text-xs font-semibold tracking-tight transition-colors whitespace-nowrap shrink-0 bg-[#EDE4FF] text-[#302044] hover:bg-white"
               >
                 {user
                   ? user.displayName?.split(' ')[0] || 'Account'
@@ -137,11 +127,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileMenuOpen}
                 onClick={() => setMobileMenuOpen((v) => !v)}
-                className={`lg:hidden inline-flex items-center justify-center w-11 h-11 border transition-colors ${
-                  isDarkWorkspace
-                    ? 'border-white/20 text-white hover:bg-white/10'
-                    : 'border-[#151A23]/15 text-[#151A23] hover:bg-[#151A23]/5'
-                }`}
+                className="lg:hidden inline-flex items-center justify-center w-11 h-11 border border-white/20 text-white hover:bg-white/10 transition-colors"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -152,10 +138,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {mobileMenuOpen && (
             <nav
               aria-label="Mobile navigation"
-              className={`lg:hidden border-t px-5 py-4 space-y-1 ${
-                isDarkWorkspace
-                  ? 'border-white/10 bg-[#0E1726]'
-                  : 'border-[#151A23]/12 bg-[#F4F2ED]'
+              className={`lg:hidden border-t px-5 py-4 space-y-1 border-white/16 ${
+                isDarkWorkspace ? 'bg-[#24143D]' : 'bg-[#4B238B]'
               }`}
             >
               {resolvedNavLinks.map((item) => {
@@ -166,18 +150,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
                     aria-current={active ? 'page' : undefined}
-                    className={`block px-3.5 py-3 text-sm font-medium min-h-[44px] flex items-center justify-between border-b ${
-                      isDarkWorkspace
-                        ? 'border-white/10'
-                        : 'border-[#151A23]/10'
-                    } ${
+                    className={`block px-3.5 py-3 text-sm font-medium min-h-[44px] flex items-center justify-between border-b border-white/12 ${
                       active
-                        ? isDarkWorkspace
-                          ? 'bg-white/10 text-white font-semibold'
-                          : 'bg-[#D8F3EA]/70 text-[#151A23] font-semibold'
-                        : isDarkWorkspace
-                          ? 'text-white/80 hover:bg-white/5'
-                          : 'text-[#151A23]/80 hover:bg-[#EAE6DF]/60'
+                        ? 'bg-white/15 text-white font-semibold'
+                        : 'text-[#E4D7FF]/85 hover:bg-white/10'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -188,11 +164,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 href="/profile"
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3.5 py-3 text-sm font-semibold min-h-[44px] flex items-center ${
-                  isDarkWorkspace
-                    ? 'text-[#14B8A6] hover:bg-white/5'
-                    : 'text-[#0F766E] hover:bg-[#EAE6DF]/60'
-                }`}
+                className="block px-3.5 py-3 text-sm font-semibold min-h-[44px] flex items-center text-[#EDE4FF] hover:bg-white/10"
               >
                 Profile, Account &amp; Privacy
               </Link>
@@ -206,8 +178,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             role="status"
             className={`border-b text-xs ${
               isDarkWorkspace
-                ? 'bg-[#142034] border-white/10 text-white'
-                : 'bg-[#D8F3EA] border-[#0F766E]/20 text-[#151A23]'
+                ? 'bg-[#4B238B] border-white/16 text-white'
+                : 'bg-[#EDE4FF] border-[#673AB7]/25 text-[#302044]'
             }`}
           >
             <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-2 flex flex-wrap items-center justify-between gap-3">
@@ -238,7 +210,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {connectionStatus === 'offline' && (
           <div
             role="alert"
-            className="bg-[#E8B56A] text-[#151A23] text-xs font-medium border-b border-[#151A23]/15"
+            className="bg-[#E8B56A] text-[#302044] text-xs font-medium border-b border-[#302044]/15"
           >
             <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-2 flex items-center gap-2">
               <WifiOff className="w-4 h-4 shrink-0" />
@@ -252,7 +224,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {syncError && (
           <div
             role="alert"
-            className="bg-[#E8B56A] text-[#151A23] text-xs font-medium border-b border-[#151A23]/15"
+            className="bg-[#E8B56A] text-[#302044] text-xs font-medium border-b border-[#302044]/15"
           >
             <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-2">
               Cloud sync notice: {syncError}
@@ -267,20 +239,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <footer
           className={`border-t text-xs ${
             isDarkWorkspace
-              ? 'border-white/12 bg-[#0E1726] text-white/65'
-              : 'border-[#151A23]/12 bg-[#F4F2ED] text-[#151A23]/70'
+              ? 'border-white/16 bg-[#24143D] text-[#E4D7FF]/80'
+              : 'border-white/16 bg-[#24143D] text-[#E4D7FF]/80'
           }`}
         >
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div className="space-y-1 max-w-2xl">
-              <p className="font-serif-editorial text-sm font-semibold text-current">
+              <p className="font-serif-editorial text-sm font-semibold text-white">
                 Ruta AI · Career Discovery &amp; Evidence-Backed Readiness
               </p>
-              <p className="opacity-80 leading-relaxed">
+              <p className="opacity-85 leading-relaxed">
                 Skill levels, prioritisation scores, and readiness states are provisional heuristics derived from recorded simulation and project evidence—not formal academic or employer certification.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-6 shrink-0 font-medium">
+            <div className="flex flex-wrap items-center gap-6 shrink-0 font-medium text-white">
               <Link href="/crossroads" className="hover:underline underline-offset-4 whitespace-nowrap shrink-0">
                 Career Crossroads
               </Link>

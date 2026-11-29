@@ -36,6 +36,8 @@ export default function OpportunityReadinessPage() {
   // Interview Simulator State
   const [intCareer, setIntCareer] = useState<CareerId>(activeCareer);
   const [intMode, setIntMode] = useState<'technical' | 'behavioral'>('technical');
+  const [selectedQuestionId, setSelectedQuestionId] = useState<string | null>(null);
+  const [activePromptOverride, setActivePromptOverride] = useState<string | null>(null);
   const [intAnswer, setIntAnswer] = useState('');
   const [intLoading, setIntLoading] = useState(false);
   const [intError, setIntError] = useState<string | null>(null);
@@ -43,9 +45,14 @@ export default function OpportunityReadinessPage() {
     state.interviews[0] ?? null
   );
 
+  const matchingQuestions = INTERVIEW_BANK.filter(
+    (q) => q.careerId === intCareer && q.mode === intMode
+  );
   const activeQuestion =
-    INTERVIEW_BANK.find((q) => q.careerId === intCareer && q.mode === intMode) ??
+    matchingQuestions.find((q) => q.id === selectedQuestionId) ??
+    matchingQuestions[0] ??
     INTERVIEW_BANK[0];
+  const effectivePrompt = activePromptOverride ?? activeQuestion.prompt;
 
   const handleAnalyzeJD = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -113,7 +120,7 @@ export default function OpportunityReadinessPage() {
         body: JSON.stringify({
           careerId: intCareer,
           mode: intMode,
-          questionPrompt: activeQuestion.prompt,
+          questionPrompt: effectivePrompt,
           userAnswer: intAnswer,
         }),
       });
@@ -126,7 +133,7 @@ export default function OpportunityReadinessPage() {
         uid,
         careerId: intCareer,
         mode: intMode,
-        questionPrompt: activeQuestion.prompt,
+        questionPrompt: effectivePrompt,
         followUpQuestion: data.feedbackOutput.followUpQuestion,
         userAnswer: intAnswer,
         feedbackOutput: data.feedbackOutput,
@@ -171,23 +178,23 @@ export default function OpportunityReadinessPage() {
 
   return (
     <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#151A23]/10 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#302044]/12 pb-6">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-medium text-[#0F766E]">
+          <p className="text-xs font-medium text-[#673AB7]">
             Opportunity Readiness · Evidence-Grounded Prep
           </p>
-          <h1 className="font-display text-3xl font-bold text-[#151A23]">
+          <h1 className="font-display text-3xl font-bold text-[#302044]">
             Job Description Matcher, Interview &amp; Portfolio Checks
           </h1>
-          <p className="text-sm text-[#151A23]/75">
-            Compare pasted job descriptions directly against your evidence ledger (separating verified/assessed proof from self-reported claims) and practice structured interviews.
+          <p className="text-sm text-[#302044]/75">
+            Compare pasted job descriptions directly against your evidence ledger (separating assessed and applied proof from self-reported claims) and practice structured interviews.
           </p>
         </div>
 
         <div
           role="tablist"
           aria-label="Opportunity readiness tools"
-          className="inline-flex items-center p-1 bg-white rounded-md border border-[#151A23]/12"
+          className="inline-flex items-center p-1 bg-white rounded-md border border-[#302044]/12"
         >
           <button
             type="button"
@@ -195,7 +202,7 @@ export default function OpportunityReadinessPage() {
             aria-selected={tab === 'jd'}
             onClick={() => setTab('jd')}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded cursor-pointer whitespace-nowrap shrink-0 ${
-              tab === 'jd' ? 'bg-[#101A2C] text-white' : 'text-[#151A23]/75'
+              tab === 'jd' ? 'bg-[#673AB7] text-white' : 'text-[#302044]/75'
             }`}
           >
             <Briefcase className="w-3.5 h-3.5" />
@@ -207,7 +214,7 @@ export default function OpportunityReadinessPage() {
             aria-selected={tab === 'interview'}
             onClick={() => setTab('interview')}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded cursor-pointer whitespace-nowrap shrink-0 ${
-              tab === 'interview' ? 'bg-[#101A2C] text-white' : 'text-[#151A23]/75'
+              tab === 'interview' ? 'bg-[#673AB7] text-white' : 'text-[#302044]/75'
             }`}
           >
             <MessageSquare className="w-3.5 h-3.5" />
@@ -219,7 +226,7 @@ export default function OpportunityReadinessPage() {
             aria-selected={tab === 'portfolio'}
             onClick={() => setTab('portfolio')}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded cursor-pointer whitespace-nowrap shrink-0 ${
-              tab === 'portfolio' ? 'bg-[#101A2C] text-white' : 'text-[#151A23]/75'
+              tab === 'portfolio' ? 'bg-[#673AB7] text-white' : 'text-[#302044]/75'
             }`}
           >
             <FileCheck2 className="w-3.5 h-3.5" />
@@ -233,21 +240,21 @@ export default function OpportunityReadinessPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <form
             onSubmit={handleAnalyzeJD}
-            className="lg:col-span-5 rounded-lg border border-[#151A23]/12 bg-white p-6 space-y-4"
+            className="lg:col-span-5 rounded-lg border border-[#302044]/12 bg-white p-6 space-y-4"
           >
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-bold text-[#151A23]">
+              <h2 className="font-display text-lg font-bold text-[#302044]">
                 Paste Job Description Text
               </h2>
               <button
                 type="button"
                 onClick={() => setJdText(SAMPLE_JD)}
-                className="text-xs font-semibold text-[#0F766E] hover:underline cursor-pointer"
+                className="text-xs font-semibold text-[#673AB7] hover:underline cursor-pointer"
               >
                 Insert Sample JD
               </button>
             </div>
-            <p className="text-xs text-[#151A23]/70">
+            <p className="text-xs text-[#302044]/70">
               Source attribution: Analysis uses strictly the text you paste below—no live job scraping or fabricated salaries.
             </p>
             <textarea
@@ -256,13 +263,13 @@ export default function OpportunityReadinessPage() {
               value={jdText}
               onChange={(e) => setJdText(e.target.value)}
               placeholder="Paste a real role title, responsibilities, and technical qualifications..."
-              className="w-full rounded-md border border-[#151A23]/20 p-3 text-xs bg-white leading-relaxed"
+              className="w-full rounded-md border border-[#302044]/20 p-3 text-xs bg-white leading-relaxed"
             />
             {jdError && <p role="alert" className="text-xs text-[#92400E]">{jdError}</p>}
             <button
               type="submit"
               disabled={jdLoading}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#101A2C] text-white text-xs font-semibold hover:bg-[#243449] disabled:opacity-60 cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#673AB7] text-white text-xs font-semibold hover:bg-[#4B238B] disabled:opacity-60 cursor-pointer"
             >
               {jdLoading ? (
                 <>
@@ -277,17 +284,17 @@ export default function OpportunityReadinessPage() {
 
           <div className="lg:col-span-7 space-y-4">
             {latestMatch ? (
-              <div className="rounded-lg border border-[#151A23]/12 bg-white p-6 space-y-5">
-                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#151A23]/10 pb-4">
+              <div className="rounded-lg border border-[#302044]/12 bg-white p-6 space-y-5">
+                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#302044]/10 pb-4">
                   <div>
-                    <div className="text-xs text-[#151A23]/60">
+                    <div className="text-xs text-[#302044]/60">
                       {latestMatch.sourceAttribution} · {latestMatch.evaluationMode === 'ai' ? 'AI Analyzer' : 'Non-AI Fallback'}
                     </div>
-                    <h3 className="font-display text-xl font-bold text-[#151A23] mt-0.5">
+                    <h3 className="font-display text-xl font-bold text-[#302044] mt-0.5">
                       {latestMatch.roleTitle}
                     </h3>
                   </div>
-                  <span className="text-xs font-mono-tabular text-[#0F766E]">
+                  <span className="text-xs font-mono-tabular text-[#673AB7]">
                     {latestMatch.requirements.length} extracted requirement(s)
                   </span>
                 </div>
@@ -296,34 +303,49 @@ export default function OpportunityReadinessPage() {
                   {latestMatch.requirements.map((req, idx) => (
                     <div
                       key={idx}
-                      className="rounded-md border border-[#151A23]/12 bg-[#F4F2ED]/50 p-4 space-y-2 text-xs"
+                      className="rounded-md border border-[#302044]/12 bg-[#F7F3FF] p-4 space-y-2 text-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-semibold text-[#151A23]">
+                        <span className="font-semibold text-[#302044]">
                           {req.requirement}
                         </span>
-                        <span className="font-mono-tabular capitalize text-[#0F766E] font-semibold">
+                        <span className="font-mono-tabular capitalize text-[#673AB7] font-semibold">
                           {req.evidenceStatus.replaceAll('-', ' ')}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[#151A23]/65">
-                        Importance: {req.importance} · Mapping confidence: {req.mappingConfidence}
-                        {req.mappedSkillId ? ` · Skill: ${req.mappedSkillId}` : ''}
+                      <div className="text-[11px] text-[#302044]/65 flex flex-wrap items-center gap-x-2">
+                        <span>Importance: {req.importance}</span>
+                        <span>·</span>
+                        <span>Mapping confidence: {req.mappingConfidence}</span>
+                        {req.mappedSkillId && (
+                          <>
+                            <span>·</span>
+                            <span>Skill: {req.mappedSkillId}</span>
+                          </>
+                        )}
+                        {req.primaryProvenance && (
+                          <>
+                            <span>·</span>
+                            <span className="font-semibold text-[#4B238B]">
+                              Provenance: {req.primaryProvenance} (Applied: {req.appliedCount ?? 0}, Assessed: {req.assessedCount ?? 0}, Self-Report: {req.selfReportedCount ?? 0})
+                            </span>
+                          </>
+                        )}
                       </div>
                       {req.evidenceRefs.length > 0 && (
-                        <div className="text-[11px] text-[#151A23]/80">
+                        <div className="text-[11px] text-[#302044]/80">
                           Linked records: {req.evidenceRefs.join(' | ')}
                         </div>
                       )}
-                      <p className="text-[#151A23]/80">{req.gapSummary}</p>
+                      <p className="text-[#302044]/80">{req.gapSummary}</p>
                       <div className="flex items-center justify-between pt-1">
-                        <span className="text-[#0F766E] font-medium">
+                        <span className="text-[#673AB7] font-medium">
                           Action: {req.suggestedAction}
                         </span>
                         {req.mappedSkillId && (
                           <Link
                             href={`/skills/${req.mappedSkillId}`}
-                            className="font-semibold underline shrink-0 ml-2"
+                            className="font-semibold underline shrink-0 ml-2 text-[#4B238B]"
                           >
                             View Skill
                           </Link>
@@ -333,12 +355,12 @@ export default function OpportunityReadinessPage() {
                   ))}
                 </div>
 
-                <p className="text-xs text-[#151A23]/70 border-t border-[#151A23]/10 pt-3">
+                <p className="text-xs text-[#302044]/70 border-t border-[#302044]/10 pt-3">
                   Caveats: {latestMatch.caveats}
                 </p>
               </div>
             ) : (
-              <div className="rounded-lg border border-[#151A23]/12 bg-white p-8 text-xs text-[#151A23]/70">
+              <div className="rounded-lg border border-[#302044]/12 bg-white p-8 text-xs text-[#302044]/70">
                 Paste a job description on the left to extract requirements and compare them transparently against your assessed/applied evidence vs self-reported claims.
               </div>
             )}
@@ -351,7 +373,7 @@ export default function OpportunityReadinessPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <form
             onSubmit={handleSubmitInterview}
-            className="lg:col-span-6 rounded-lg border border-[#151A23]/12 bg-white p-6 space-y-5"
+            className="lg:col-span-6 rounded-lg border border-[#302044]/12 bg-white p-6 space-y-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-1.5">
@@ -359,11 +381,15 @@ export default function OpportunityReadinessPage() {
                   <button
                     key={c.id}
                     type="button"
-                    onClick={() => setIntCareer(c.id)}
+                    onClick={() => {
+                      setIntCareer(c.id);
+                      setSelectedQuestionId(null);
+                      setActivePromptOverride(null);
+                    }}
                     className={`px-3 py-1.5 rounded text-xs font-medium cursor-pointer ${
                       intCareer === c.id
-                        ? 'bg-[#101A2C] text-white'
-                        : 'bg-[#F4F2ED] text-[#151A23]'
+                        ? 'bg-[#4B238B] text-white'
+                        : 'bg-[#F7F3FF] text-[#302044]'
                     }`}
                   >
                     {c.shortLabel}
@@ -375,11 +401,15 @@ export default function OpportunityReadinessPage() {
                   <button
                     key={m}
                     type="button"
-                    onClick={() => setIntMode(m)}
+                    onClick={() => {
+                      setIntMode(m);
+                      setSelectedQuestionId(null);
+                      setActivePromptOverride(null);
+                    }}
                     className={`px-3 py-1.5 rounded text-xs font-medium capitalize cursor-pointer ${
                       intMode === m
-                        ? 'bg-[#0F766E] text-white'
-                        : 'bg-[#F4F2ED] text-[#151A23]'
+                        ? 'bg-[#673AB7] text-white'
+                        : 'bg-[#F7F3FF] text-[#302044]'
                     }`}
                   >
                     {m}
@@ -388,11 +418,46 @@ export default function OpportunityReadinessPage() {
               </div>
             </div>
 
-            <div className="rounded-md bg-[#101A2C] text-white p-4 space-y-1.5">
-              <div className="text-[11px] text-[#14B8A6] font-medium capitalize">
-                {intMode} Interview Prompt
+            {/* Progressive Question Selector within Career & Mode */}
+            {matchingQuestions.length > 1 && (
+              <div className="flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-[#302044]/70 font-medium">Question Set:</span>
+                {matchingQuestions.map((q, idx) => {
+                  const isActive =
+                    !activePromptOverride && activeQuestion.id === q.id;
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedQuestionId(q.id);
+                        setActivePromptOverride(null);
+                      }}
+                      className={`px-2.5 py-1 rounded border text-xs font-medium cursor-pointer ${
+                        isActive
+                          ? 'border-[#673AB7] bg-[#EDE4FF] text-[#302044] font-semibold'
+                          : 'border-[#302044]/15 bg-white text-[#302044]/75'
+                      }`}
+                    >
+                      Question #{idx + 1}
+                    </button>
+                  );
+                })}
+                {activePromptOverride && (
+                  <span className="px-2.5 py-1 rounded bg-[#EDE4FF] text-[#4B238B] font-semibold">
+                    Active Follow-Up Probe
+                  </span>
+                )}
               </div>
-              <p className="text-sm leading-relaxed">{activeQuestion.prompt}</p>
+            )}
+
+            <div className="rounded-md bg-[#24143D] text-white p-4 space-y-1.5">
+              <div className="text-[11px] text-[#EDE4FF] font-medium capitalize">
+                {activePromptOverride
+                  ? `Follow-Up Probe (${intMode})`
+                  : `${intMode} Interview Prompt`}
+              </div>
+              <p className="text-sm leading-relaxed">{effectivePrompt}</p>
             </div>
 
             <textarea
@@ -401,13 +466,13 @@ export default function OpportunityReadinessPage() {
               value={intAnswer}
               onChange={(e) => setIntAnswer(e.target.value)}
               placeholder="Explain your reasoning clearly: state your approach, trade-offs, and how you verify correctness..."
-              className="w-full rounded-md border border-[#151A23]/20 p-3 text-sm bg-white"
+              className="w-full rounded-md border border-[#302044]/20 p-3 text-sm bg-white"
             />
             {intError && <p role="alert" className="text-xs text-[#92400E]">{intError}</p>}
             <button
               type="submit"
               disabled={intLoading}
-              className="px-5 py-2.5 rounded-md bg-[#101A2C] text-white text-xs font-semibold hover:bg-[#243449] disabled:opacity-60 cursor-pointer"
+              className="px-5 py-2.5 rounded-md bg-[#673AB7] text-white text-xs font-semibold hover:bg-[#4B238B] disabled:opacity-60 cursor-pointer"
             >
               {intLoading ? 'Evaluating Response...' : 'Submit Interview Answer'}
             </button>
@@ -415,35 +480,47 @@ export default function OpportunityReadinessPage() {
 
           <div className="lg:col-span-6 space-y-4">
             {latestInterview ? (
-              <div className="rounded-lg border border-[#151A23]/12 bg-white p-6 space-y-4">
-                <div className="flex items-center justify-between border-b border-[#151A23]/10 pb-3">
+              <div className="rounded-lg border border-[#302044]/12 bg-white p-6 space-y-4">
+                <div className="flex items-center justify-between border-b border-[#302044]/10 pb-3">
                   <div>
-                    <div className="text-xs text-[#151A23]/65">
+                    <div className="text-xs text-[#302044]/65">
                       {latestInterview.evaluationMode === 'ai'
                         ? 'AI Interview Coach + Deterministic Rubric'
                         : 'Non-AI Interview Heuristic'}
                     </div>
-                    <h3 className="font-display text-lg font-bold text-[#151A23]">
+                    <h3 className="font-display text-lg font-bold text-[#302044]">
                       Score: {latestInterview.deterministicScore}/100
                     </h3>
                   </div>
-                  <span className="text-xs text-[#151A23]/55">
+                  <span className="text-xs text-[#302044]/55">
                     {new Date(latestInterview.createdAt).toLocaleTimeString()}
                   </span>
                 </div>
 
-                <p className="text-xs text-[#151A23]/85 leading-relaxed">
+                <p className="text-xs text-[#302044]/85 leading-relaxed">
                   {latestInterview.feedbackOutput.overallFeedback}
                 </p>
 
-                <div className="rounded-md border border-[#0F766E]/25 bg-[#D8F3EA]/45 p-3.5 text-xs space-y-1">
-                  <div className="font-semibold text-[#0F766E]">Follow-Up Probe:</div>
-                  <p className="text-[#151A23]">{latestInterview.feedbackOutput.followUpQuestion}</p>
+                <div className="rounded-md border border-[#673AB7]/25 bg-[#EDE4FF]/65 p-3.5 text-xs space-y-2">
+                  <div className="font-semibold text-[#4B238B]">Follow-Up Probe:</div>
+                  <p className="text-[#302044]">{latestInterview.feedbackOutput.followUpQuestion}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActivePromptOverride(
+                        latestInterview.feedbackOutput.followUpQuestion
+                      );
+                      setIntAnswer('');
+                    }}
+                    className="px-3 py-1.5 rounded bg-[#673AB7] text-white text-[11px] font-semibold hover:bg-[#4B238B] cursor-pointer"
+                  >
+                    Respond to This Follow-Up Probe
+                  </button>
                 </div>
 
                 <div className="space-y-1.5 text-xs">
-                  <div className="font-semibold text-[#151A23]">Improvement Notes:</div>
-                  <ul className="space-y-1 text-[#151A23]/75">
+                  <div className="font-semibold text-[#302044]">Improvement Notes:</div>
+                  <ul className="space-y-1 text-[#302044]/75">
                     {latestInterview.feedbackOutput.improvementNotes.map((n, i) => (
                       <li key={i}>• {n}</li>
                     ))}
@@ -451,7 +528,7 @@ export default function OpportunityReadinessPage() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-lg border border-[#151A23]/12 bg-white p-8 text-xs text-[#151A23]/70">
+              <div className="rounded-lg border border-[#302044]/12 bg-white p-8 text-xs text-[#302044]/70">
                 Answer a technical or behavioral prompt on the left to receive structured rubric feedback and a follow-up question.
               </div>
             )}
@@ -461,28 +538,28 @@ export default function OpportunityReadinessPage() {
 
       {/* TAB C: Portfolio Readiness Checklist */}
       {tab === 'portfolio' && (
-        <div className="rounded-lg border border-[#151A23]/12 bg-white p-6 sm:p-8 space-y-6 max-w-3xl">
+        <div className="rounded-lg border border-[#302044]/12 bg-white p-6 sm:p-8 space-y-6 max-w-3xl">
           <div className="space-y-1">
-            <h2 className="font-display text-xl font-bold text-[#151A23]">
+            <h2 className="font-display text-xl font-bold text-[#302044]">
               Evidence-Grounded Portfolio Readiness Check
             </h2>
-            <p className="text-xs text-[#151A23]/75">
+            <p className="text-xs text-[#302044]/75">
               Derived dynamically from your real projects, task deliverables, and assessments.
             </p>
           </div>
-          <ul className="divide-y divide-[#151A23]/10">
+          <ul className="divide-y divide-[#302044]/10">
             {portfolioChecks.map((item) => (
               <li key={item.label} className="py-4 flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="text-sm font-semibold text-[#151A23] flex items-center gap-2">
+                  <div className="text-sm font-semibold text-[#302044] flex items-center gap-2">
                     <CheckCircle2
                       className={`w-4 h-4 ${
-                        item.met ? 'text-[#0F766E]' : 'text-[#151A23]/25'
+                        item.met ? 'text-[#673AB7]' : 'text-[#302044]/25'
                       }`}
                     />
                     {item.label}
                   </div>
-                  <p className="text-xs text-[#151A23]/70 pl-6">{item.detail}</p>
+                  <p className="text-xs text-[#302044]/70 pl-6">{item.detail}</p>
                 </div>
                 <span className="text-xs font-mono-tabular shrink-0">
                   {item.met ? 'Ready' : 'Needs Evidence'}

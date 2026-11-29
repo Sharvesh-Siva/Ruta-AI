@@ -37,15 +37,15 @@ export class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="min-h-[60vh] flex items-center justify-center p-6 bg-[#F4F2ED] text-[#151A23]">
-          <div className="max-w-lg w-full border border-[#151A23]/15 bg-white p-8 rounded-lg space-y-4">
-            <div className="flex items-center gap-3 text-[#151A23]">
+        <div className="min-h-[60vh] flex items-center justify-center p-6 bg-[#F7F3FF] text-[#302044]">
+          <div className="max-w-lg w-full border border-[#302044]/15 bg-white p-8 rounded-lg space-y-4">
+            <div className="flex items-center gap-3 text-[#302044]">
               <AlertTriangle className="w-5 h-5 text-[#B45309] shrink-0" />
               <h2 className="text-lg font-semibold font-[family-name:var(--font-display)]">
                 Workspace Recovery Needed
               </h2>
             </div>
-            <p className="text-sm text-[#151A23]/75 leading-relaxed">
+            <p className="text-sm text-[#302044]/75 leading-relaxed">
               {friendlyMessage}
             </p>
             <button
@@ -54,7 +54,7 @@ export class ErrorBoundary extends React.Component<
                 this.setState({ hasError: false, message: '' });
                 window.location.reload();
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-[#101A2C] text-white rounded-md hover:bg-[#243449] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium bg-[#673AB7] text-white rounded-md hover:bg-[#4B238B] transition-colors cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
               Reload Workspace

@@ -8,7 +8,10 @@ import {
   sanitizeUntrustedText,
 } from '@/lib/ai/gateway';
 import { SKILL_DEFINITIONS } from '@/lib/data/skills';
-import { runFallbackJDAnalysis } from '@/lib/engines/opportunity-engine';
+import {
+  enrichJDAnalysisWithProvenance,
+  runFallbackJDAnalysis,
+} from '@/lib/engines/opportunity-engine';
 import {
   JDAnalysisOutputSchema,
   SkillEvidenceEntry,
@@ -139,22 +142,24 @@ Rules:
     },
   });
 
+  const typedEvidence = parsed.data.evidenceSummary as unknown as SkillEvidenceEntry[];
+
   if (aiResult.ok && aiResult.data) {
     return NextResponse.json({
       evaluationMode: 'ai',
-      analysis: aiResult.data,
+      analysis: enrichJDAnalysisWithProvenance(aiResult.data, typedEvidence),
     });
   }
 
   const fallback = runFallbackJDAnalysis({
     pastedText: safeJD,
     skills: parsed.data.skillsSummary as unknown as SkillSnapshot[],
-    evidence: parsed.data.evidenceSummary as unknown as SkillEvidenceEntry[],
+    evidence: typedEvidence,
   });
 
   return NextResponse.json({
     evaluationMode: 'fallback',
     fallbackReason: aiResult.error ?? 'AI analyzer unavailable',
-    analysis: fallback,
+    analysis: enrichJDAnalysisWithProvenance(fallback, typedEvidence),
   });
 }

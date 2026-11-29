@@ -1,5 +1,6 @@
 import {
   CriterionScore,
+  DiagnosticBreakdown,
   EvaluationOutput,
   EvaluationOutputSchema,
   RubricCriterion,
@@ -32,8 +33,72 @@ export function calculateDeterministicWeightedScore(
 }
 
 /**
+ * Deterministically derives the 6-point diagnostic breakdown from rubric criterion scores
+ * so both AI and fallback evaluations guarantee structured diagnostic feedback.
+ */
+export function buildDiagnosticBreakdownFromScores(
+  rubric: RubricCriterion[],
+  criterionScores: CriterionScore[],
+  improvementSuggestion: string,
+  recommendedNextAction: string
+): DiagnosticBreakdown {
+  const enriched = rubric.map((r) => {
+    const cs = criterionScores.find((c) => c.criterionId === r.id);
+    return {
+      criterion: r,
+      score: cs?.score0to4 ?? 0,
+      rationale: cs?.rationale ?? 'Criterion was not evidenced clearly in the submission.',
+    };
+  });
+
+  const sortedByScoreDesc = [...enriched].sort((a, b) => b.score - a.score);
+  const sortedByScoreAsc = [...enriched].sort((a, b) => a.score - b.score);
+
+  const strongest = sortedByScoreDesc[0];
+  const weakest = sortedByScoreAsc[0];
+
+  const whatSucceeded =
+    strongest && strongest.score >= 2
+      ? `${strongest.criterion.name} (${strongest.score}/4): ${strongest.rationale}`.slice(0, 440)
+      : 'Initial attempt recorded; foundational problem framing was initiated but requires deeper diagnostic evidence.';
+
+  const whatFailed =
+    weakest && weakest.score <= 2
+      ? `${weakest.criterion.name} (${weakest.score}/4): ${weakest.rationale}`.slice(0, 440)
+      : 'Minor precision gaps across higher-tier rubric descriptors (level 4 mastery criteria).';
+
+  const rootCause = weakest
+    ? `Submission did not fully satisfy the level-4 requirement for ${weakest.criterion.name}: "${weakest.criterion.descriptors[4]}"`.slice(
+        0,
+        440
+      )
+    : 'Reasoning stopped before providing falsifiable verification steps.';
+
+  const whatToCheckNext = weakest
+    ? `Verify ${weakest.criterion.name.toLowerCase()} by cross-checking observations against: ${weakest.criterion.description}`.slice(
+        0,
+        440
+      )
+    : 'Cross-check all telemetry observations against the validation checklist before finalizing root cause.';
+
+  return {
+    whatSucceeded,
+    whatFailed,
+    rootCause,
+    whatToCheckNext,
+    specificCorrection: improvementSuggestion.slice(0, 440),
+    nextRecommendedAction: recommendedNextAction.slice(0, 440),
+  };
+}
+
+function normalizeWhitespace(s: string): string {
+  return s.toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
+/**
  * Validates and repairs AI evaluation output against predefined rubric criterion IDs
  * so missing criteria or out-of-range scores cannot corrupt downstream calculations.
+ * Enforces full-substring quote verification against the raw submission to prevent hallucinated quotes.
  */
 export function validateAndNormalizeEvaluation(
   raw: unknown,
@@ -45,7 +110,7 @@ export function validateAndNormalizeEvaluation(
     return { ok: false, error: parsed.error.issues.map((i) => i.message).join('; ') };
   }
 
-  const normalizedSubmission = rawSubmission.toLowerCase();
+  const normalizedSubmission = normalizeWhitespace(rawSubmission);
   const normalizedCriteria: CriterionScore[] = rubric.map((criterion) => {
     const match = parsed.data.criterionScores.find(
       (cs) => cs.criterionId === criterion.id
@@ -59,11 +124,11 @@ export function validateAndNormalizeEvaluation(
       };
     }
 
-    // Guardrail: verify quote appears in submission or flag as paraphrase without inventing quotes
+    // Strict full-quote verification: entire normalized quote must appear in normalized submission
     const quoteTrimmed = match.evidenceQuote.trim();
+    const normalizedQuote = normalizeWhitespace(quoteTrimmed);
     const quotePresent =
-      quoteTrimmed.length > 0 &&
-      normalizedSubmission.includes(quoteTrimmed.toLowerCase().slice(0, 24));
+      normalizedQuote.length >= 4 && normalizedSubmission.includes(normalizedQuote);
 
     return {
       criterionId: criterion.id,
@@ -73,9 +138,19 @@ export function validateAndNormalizeEvaluation(
     };
   });
 
+  const diagnosticBreakdown =
+    parsed.data.diagnosticBreakdown ??
+    buildDiagnosticBreakdownFromScores(
+      rubric,
+      normalizedCriteria,
+      parsed.data.improvementSuggestion,
+      parsed.data.recommendedNextAction
+    );
+
   const normalizedOutput: EvaluationOutput = {
     ...parsed.data,
     criterionScores: normalizedCriteria,
+    diagnosticBreakdown,
   };
 
   const score = calculateDeterministicWeightedScore(rubric, normalizedCriteria);
@@ -123,9 +198,7 @@ export function runDeterministicFallbackEvaluation(
     }
 
     const excerpt =
-      text.length > 0
-        ? text.slice(0, Math.min(140, text.length)) + (text.length > 140 ? '...' : '')
-        : '';
+      text.length > 0 ? text.slice(0, Math.min(140, text.length)) : '';
 
     return {
       criterionId: criterion.id,
@@ -144,6 +217,21 @@ export function runDeterministicFallbackEvaluation(
     (r) => r.id === sortedLow[sortedLow.length - 1]?.criterionId
   );
 
+  const improvementSuggestion = weakest
+    ? `Strengthen "${weakest.name}": ${weakest.descriptors[4]}`
+    : 'Add step-by-step diagnostic evidence and explicit validation criteria.';
+
+  const recommendedNextAction = weakest
+    ? `Review the rubric target for ${weakest.name} and practice an applied task in your roadmap.`
+    : 'Proceed to Skill Intelligence to review updated priorities.';
+
+  const diagnosticBreakdown = buildDiagnosticBreakdownFromScores(
+    scenario.rubric,
+    criterionScores,
+    improvementSuggestion,
+    recommendedNextAction
+  );
+
   const output: EvaluationOutput = {
     criterionScores,
     overallFeedback:
@@ -154,15 +242,12 @@ export function runDeterministicFallbackEvaluation(
     gaps: weakest
       ? [`Weakest coverage in ${weakest.name} (${sortedLow[0]?.score0to4 ?? 0}/4).`]
       : [],
-    improvementSuggestion: weakest
-      ? `Strengthen "${weakest.name}": ${weakest.descriptors[4]}`
-      : 'Add step-by-step diagnostic evidence and explicit validation criteria.',
-    recommendedNextAction: weakest
-      ? `Review the rubric target for ${weakest.name} and practice an applied task in your roadmap.`
-      : 'Proceed to Skill Intelligence to review updated priorities.',
+    improvementSuggestion,
+    recommendedNextAction,
     uncertaintyFlag: true,
     uncertaintyReason:
       'Assessed by non-AI fallback heuristic while AI evaluator was unavailable; treat score as provisional.',
+    diagnosticBreakdown,
   };
 
   const score = calculateDeterministicWeightedScore(scenario.rubric, criterionScores);

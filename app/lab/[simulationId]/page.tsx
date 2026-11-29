@@ -14,9 +14,9 @@ export default function SimulationLabPage() {
 
   if (!scenario) {
     return (
-      <div className="bg-[#101A2C] text-white min-h-[70vh] flex flex-col items-center justify-center p-6 text-center space-y-4">
+      <div className="bg-[#24143D] text-white min-h-[70vh] flex flex-col items-center justify-center p-6 text-center space-y-4">
         <h1 className="font-display text-2xl font-bold">Simulation Not Found</h1>
-        <p className="text-sm text-white/75">
+        <p className="text-sm text-[#E4D7FF]">
           Select one of the three active technical simulations below.
         </p>
         <div className="flex flex-wrap gap-3">
@@ -24,7 +24,7 @@ export default function SimulationLabPage() {
             <Link
               key={c.id}
               href={`/lab/${TRIAL_SCENARIOS[c.id].id}`}
-              className="px-4 py-2 rounded-md bg-[#14B8A6] text-[#101A2C] text-xs font-semibold"
+              className="px-4 py-2 rounded-md bg-[#EDE4FF] text-[#302044] text-xs font-semibold"
             >
               {c.shortLabel} Lab
             </Link>
@@ -37,9 +37,9 @@ export default function SimulationLabPage() {
   return (
     <div>
       {/* Compact Career Lab Switcher */}
-      <div className="bg-[#0B1322] border-b border-white/10">
+      <div className="bg-[#170C29] border-b border-white/16">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs text-white/60">Simulation Track:</span>
+          <span className="text-xs text-[#E4D7FF]/80">Simulation Track:</span>
           <div className="flex flex-wrap items-center gap-1.5">
             {CAREER_LIST.map((c) => {
               const sim = TRIAL_SCENARIOS[c.id];
@@ -50,8 +50,8 @@ export default function SimulationLabPage() {
                   href={`/lab/${sim.id}`}
                   className={`px-3 py-1 rounded text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-[#14B8A6] text-[#101A2C] font-semibold'
-                      : 'text-white/70 hover:text-white hover:bg-white/10'
+                      ? 'bg-[#EDE4FF] text-[#302044] font-semibold'
+                      : 'text-[#E4D7FF]/80 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   {c.shortLabel}

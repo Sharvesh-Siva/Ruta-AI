@@ -57,6 +57,39 @@ function buildTaskTitleAndCriteria(
   }
 }
 
+/**
+ * Recalculates locked/available status across existing roadmap items whenever a task status
+ * changes, automatically unlocking dependent skills once prerequisites reach 'completed' or >=55 level.
+ */
+export function recalculateRoadmapLocks(
+  items: RoadmapItem[],
+  skills: SkillSnapshot[]
+): RoadmapItem[] {
+  const bySkill = new Map(items.map((i) => [i.skillId, i]));
+  const snapsById = new Map(skills.map((s) => [s.skillId, s]));
+
+  return items.map((item) => {
+    if (item.status === 'completed') return item;
+    const prereqs = item.prerequisiteIds ?? [];
+    const prereqsMet = prereqs.every((preId) => {
+      const preItem = bySkill.get(preId);
+      const preSnap = snapsById.get(preId);
+      return (
+        preItem?.status === 'completed' ||
+        (preSnap ? preSnap.currentLevel >= 55 : false)
+      );
+    });
+
+    if (item.status === 'locked' && prereqsMet) {
+      return { ...item, status: 'available' };
+    }
+    if (!prereqsMet && item.status === 'available' && prereqs.length > 0) {
+      return { ...item, status: 'locked' };
+    }
+    return item;
+  });
+}
+
 export function generateAdaptedRoadmap(params: {
   uid: string;
   careerId: CareerId;

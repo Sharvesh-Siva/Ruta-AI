@@ -86,6 +86,16 @@ export const CriterionScoreSchema = z.object({
 });
 export type CriterionScore = z.infer<typeof CriterionScoreSchema>;
 
+export const DiagnosticBreakdownSchema = z.object({
+  whatSucceeded: z.string().min(1).max(450),
+  whatFailed: z.string().min(1).max(450),
+  rootCause: z.string().min(1).max(450),
+  whatToCheckNext: z.string().min(1).max(450),
+  specificCorrection: z.string().min(1).max(450),
+  nextRecommendedAction: z.string().min(1).max(450),
+});
+export type DiagnosticBreakdown = z.infer<typeof DiagnosticBreakdownSchema>;
+
 export const EvaluationOutputSchema = z.object({
   criterionScores: z.array(CriterionScoreSchema).min(1).max(8),
   overallFeedback: z.string().min(1).max(1200),
@@ -95,6 +105,7 @@ export const EvaluationOutputSchema = z.object({
   recommendedNextAction: z.string().min(1).max(400),
   uncertaintyFlag: z.boolean(),
   uncertaintyReason: z.string().max(400),
+  diagnosticBreakdown: DiagnosticBreakdownSchema.optional(),
 });
 export type EvaluationOutput = z.infer<typeof EvaluationOutputSchema>;
 
@@ -147,6 +158,8 @@ export interface SkillSnapshot {
   status: SkillStatus;
   evidenceCount: number;
   explanation: string;
+  hasConflict?: boolean;
+  conflictNotice?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -179,6 +192,12 @@ export interface SkillPriority {
   needsReassessment: boolean;
   status: SkillStatus;
   explanation: string;
+  whyPrioritised: string;
+  evidenceSummary: string;
+  missingGap: string;
+  prerequisiteStatus: string;
+  recommendedAction: string;
+  reassessmentGuidance: string;
 }
 
 export interface RoadmapItem {
@@ -314,6 +333,12 @@ export const JDRequirementSchema = z.object({
     'self-reported-only',
     'missing-evidence',
   ]),
+  primaryProvenance: z
+    .enum(['assessed', 'applied', 'self-reported', 'unverified'])
+    .optional(),
+  assessedCount: z.number().int().min(0).optional(),
+  appliedCount: z.number().int().min(0).optional(),
+  selfReportedCount: z.number().int().min(0).optional(),
   evidenceRefs: z.array(z.string().max(200)).max(5),
   gapSummary: z.string().max(300),
   suggestedAction: z.string().max(300),

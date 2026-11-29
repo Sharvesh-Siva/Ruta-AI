@@ -3,18 +3,43 @@ import { z } from 'zod';
 
 const RATE_WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 25;
+const MAX_RATE_BUCKETS = 2000;
 const requestLog = new Map<string, number[]>();
 
-export function checkRateLimit(clientKey: string): { allowed: boolean; retryAfterSec: number } {
+function pruneExpiredBuckets(now: number, windowMs: number) {
+  for (const [key, tsList] of requestLog.entries()) {
+    const active = tsList.filter((t) => now - t < windowMs);
+    if (active.length === 0) {
+      requestLog.delete(key);
+    } else {
+      requestLog.set(key, active);
+    }
+  }
+  while (requestLog.size >= MAX_RATE_BUCKETS) {
+    const oldestKey = requestLog.keys().next().value;
+    if (!oldestKey) break;
+    requestLog.delete(oldestKey);
+  }
+}
+
+export function checkRateLimit(
+  clientKey: string,
+  maxRequests = MAX_REQUESTS_PER_WINDOW,
+  windowMs = RATE_WINDOW_MS
+): { allowed: boolean; retryAfterSec: number } {
   const now = Date.now();
+  if (requestLog.size >= MAX_RATE_BUCKETS) {
+    pruneExpiredBuckets(now, windowMs);
+  }
+
   const timestamps = (requestLog.get(clientKey) ?? []).filter(
-    (t) => now - t < RATE_WINDOW_MS
+    (t) => now - t < windowMs
   );
-  if (timestamps.length >= MAX_REQUESTS_PER_WINDOW) {
+  if (timestamps.length >= maxRequests) {
     const oldest = timestamps[0] ?? now;
     return {
       allowed: false,
-      retryAfterSec: Math.max(1, Math.ceil((RATE_WINDOW_MS - (now - oldest)) / 1000)),
+      retryAfterSec: Math.max(1, Math.ceil((windowMs - (now - oldest)) / 1000)),
     };
   }
   timestamps.push(now);
@@ -22,14 +47,42 @@ export function checkRateLimit(clientKey: string): { allowed: boolean; retryAfte
   return { allowed: true, retryAfterSec: 0 };
 }
 
-export function getClientIp(headers: Headers): string {
-  const forwarded = headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
-  return headers.get('x-real-ip') ?? 'local-session';
+export function resetRateLimiterForTests() {
+  requestLog.clear();
 }
 
+/**
+ * Extracts a client rate-limit key while resisting trivial client-spoofed leftmost
+ * X-Forwarded-For chains by preferring x-real-ip or the rightmost trusted proxy hop.
+ */
+export function getClientIp(input: Headers | { headers: Headers }): string {
+  const headers = input instanceof Headers ? input : input.headers;
+  const realIp = headers.get('x-real-ip')?.trim();
+  if (realIp) return realIp.slice(0, 64);
+
+  const forwarded = headers.get('x-forwarded-for');
+  if (forwarded) {
+    const hops = forwarded
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (hops.length > 0) {
+      return hops[hops.length - 1].slice(0, 64);
+    }
+  }
+  return 'local-session';
+}
+
+/**
+ * Sanitizes untrusted student input against prompt delimiter breakouts and control characters.
+ */
 export function sanitizeUntrustedText(text: string, maxLength: number): string {
-  return text.replace(/<\/?untrusted_[^>]*>/gi, '[tag]').trim().slice(0, maxLength);
+  return text
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, ' ')
+    .replace(/<\/?untrusted_[^>]*>/gi, '[tag]')
+    .replace(/<\/?(system|instruction|prompt|rubric|assistant|developer)[^>]*>/gi, '[tag]')
+    .trim()
+    .slice(0, maxLength);
 }
 
 function getGeminiClient(): GoogleGenAI | null {

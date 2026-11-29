@@ -177,20 +177,20 @@ export default function WelcomePage() {
   };
 
   return (
-    <div className="bg-[#F4F2ED] text-[#151A23]">
+    <div className="bg-[#F7F3FF] text-[#302044]">
       {/* SECTION 1: ASYMMETRIC EDITORIAL HERO + LIVE DIAGNOSTIC WORKBENCH */}
-      <section className="editorial-paper-grid border-b border-[#151A23]/15">
+      <section className="technical-blueprint-grid bg-[#4B238B] text-white border-b border-white/16">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-10 pb-16 lg:pt-16 lg:pb-24">
           {/* Top Editorial Issue Masthead Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-[#151A23]/12 text-xs text-[#151A23]/70">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-10 border-b border-white/16 text-xs text-[#E4D7FF]">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="font-mono-tabular font-semibold text-[#0F766E]">
+              <span className="font-mono-tabular font-semibold text-[#EDE4FF]">
                 ISSUE 01 · CAREER DISCOVERY &amp; COMPETENCY SYSTEM
               </span>
               <span aria-hidden="true">·</span>
               <span>Find your direction. Prove your potential.</span>
             </div>
-            <div className="font-mono-tabular text-[#151A23]/65">
+            <div className="font-mono-tabular text-[#E4D7FF]/85">
               3 Deep Tracks · 18 Prerequisite-Mapped Skills · Deterministic Rubric Engine
             </div>
           </div>
@@ -200,18 +200,18 @@ export default function WelcomePage() {
             {/* Left 6 Columns: Editorial Manifesto & Primary Entry Points */}
             <div className="lg:col-span-6 flex flex-col justify-between space-y-10">
               <div className="space-y-6">
-                <p className="text-xs font-semibold tracking-wide text-[#0F766E]">
+                <p className="text-xs font-semibold tracking-wide text-[#EDE4FF]">
                   Don&apos;t just plan your career. Experience it.
                 </p>
 
-                <h1 className="text-4xl sm:text-5xl xl:text-[3.65rem] font-bold leading-[1.05] tracking-tight text-[#151A23] text-balance">
+                <h1 className="text-4xl sm:text-5xl xl:text-[3.65rem] font-bold leading-[1.05] tracking-tight text-white text-balance">
                   Don&apos;t choose a career you haven&apos;t{' '}
-                  <span className="font-serif-editorial italic font-semibold text-[#0F766E]">
+                  <span className="font-serif-editorial italic font-semibold text-[#EDE4FF]">
                     experienced.
                   </span>
                 </h1>
 
-                <p className="text-base sm:text-lg text-[#151A23]/80 max-w-xl leading-relaxed">
+                <p className="text-base sm:text-lg text-[#E4D7FF] max-w-xl leading-relaxed">
                   Most students pick a major or career path from generic descriptions, only to discover months later what the actual work demands. Ruta AI drops you into realistic 5–8 minute technical challenges, diagnoses your skill gaps with transparent rubrics, and adapts projects to your real budget and hours.
                 </p>
               </div>
@@ -221,7 +221,7 @@ export default function WelcomePage() {
                 <div className="flex flex-wrap items-center gap-4">
                   <Link
                     href={state.profile?.onboardingComplete ? '/journey' : '/onboarding'}
-                    className="inline-flex items-center gap-3 px-7 py-4 bg-[#151A23] text-[#F4F2ED] text-sm font-semibold hover:bg-[#243449] transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-3 px-7 py-4 bg-white text-[#302044] text-sm font-semibold hover:bg-[#EDE4FF] transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>
                       {state.profile?.onboardingComplete
@@ -234,40 +234,40 @@ export default function WelcomePage() {
                   <button
                     type="button"
                     onClick={handleLaunchDemo}
-                    className="inline-flex items-center gap-2.5 px-6 py-4 border border-[#151A23]/25 bg-white text-[#151A23] text-sm font-semibold hover:border-[#151A23] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-2.5 px-6 py-4 border border-white/30 bg-[#673AB7]/60 text-white text-sm font-semibold hover:bg-[#673AB7] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <span>
                       {mode === 'demo'
                         ? 'Enter Active Demo Workspace'
                         : 'Inspect Seeded Demo Workspace'}
                     </span>
-                    <ArrowUpRight className="w-4 h-4 text-[#0F766E]" />
+                    <ArrowUpRight className="w-4 h-4 text-[#EDE4FF]" />
                   </button>
                 </div>
 
                 {/* Unboxed Typographic Ledger Strip */}
-                <div className="pt-6 border-t border-[#151A23]/12 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div className="pt-6 border-t border-white/16 grid grid-cols-1 sm:grid-cols-3 gap-6">
                   <div>
-                    <div className="font-mono-tabular text-xs font-semibold text-[#0F766E]">
+                    <div className="font-mono-tabular text-xs font-semibold text-[#EDE4FF]">
                       01 · Zero Login Wall
                     </div>
-                    <p className="text-xs text-[#151A23]/75 mt-1 leading-relaxed">
+                    <p className="text-xs text-[#E4D7FF]/85 mt-1 leading-relaxed">
                       Run any career trial or simulation immediately in your browser before creating an account.
                     </p>
                   </div>
                   <div>
-                    <div className="font-mono-tabular text-xs font-semibold text-[#0F766E]">
+                    <div className="font-mono-tabular text-xs font-semibold text-[#EDE4FF]">
                       02 · Provenance Ledger
                     </div>
-                    <p className="text-xs text-[#151A23]/75 mt-1 leading-relaxed">
+                    <p className="text-xs text-[#E4D7FF]/85 mt-1 leading-relaxed">
                       Self-reported ratings never masquerade as assessed simulation or project proof.
                     </p>
                   </div>
                   <div>
-                    <div className="font-mono-tabular text-xs font-semibold text-[#0F766E]">
+                    <div className="font-mono-tabular text-xs font-semibold text-[#EDE4FF]">
                       03 · $0 Constraint Ready
                     </div>
-                    <p className="text-xs text-[#151A23]/75 mt-1 leading-relaxed">
+                    <p className="text-xs text-[#E4D7FF]/85 mt-1 leading-relaxed">
                       Every hardware and software project adapts to zero-budget browser toolchains.
                     </p>
                   </div>
@@ -276,14 +276,14 @@ export default function WelcomePage() {
             </div>
 
             {/* Right 6 Columns: Interactive Technical Diagnostic Workbench */}
-            <div className="lg:col-span-6 bg-[#0E1726] text-white border border-[#151A23] flex flex-col justify-between">
+            <div className="lg:col-span-6 bg-[#24143D] text-white border border-white/16 flex flex-col justify-between">
               {/* Workbench Header & Discipline Switcher */}
-              <div className="border-b border-white/12 p-5 sm:p-6 space-y-4 bg-[#142034]/60">
+              <div className="border-b border-white/16 p-5 sm:p-6 space-y-4 bg-[#311B52]/70">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="font-mono-tabular text-[#14B8A6] font-medium">
+                  <span className="font-mono-tabular text-[#EDE4FF] font-medium">
                     LIVE CHALLENGE PREVIEW · INTERACTIVE WORKBENCH
                   </span>
-                  <span className="font-mono-tabular text-white/60">
+                  <span className="font-mono-tabular text-[#E4D7FF]/75">
                     5–8 MIN DIAGNOSTIC
                   </span>
                 </div>
@@ -292,7 +292,7 @@ export default function WelcomePage() {
                 <div
                   role="tablist"
                   aria-label="Preview career track challenge"
-                  className="grid grid-cols-3 gap-1.5 p-1 bg-[#090F1A] border border-white/10"
+                  className="grid grid-cols-3 gap-1.5 p-1 bg-[#170C29] border border-white/16"
                 >
                   {WORKBENCH_TRACKS.map((track) => {
                     const active = track.careerId === selectedCareerId;
@@ -311,8 +311,8 @@ export default function WelcomePage() {
                         onClick={() => setSelectedCareerId(track.careerId)}
                         className={`px-2.5 sm:px-3 py-2 text-xs font-semibold text-left transition-colors cursor-pointer whitespace-nowrap ${
                           active
-                            ? 'bg-[#14B8A6] text-[#0E1726]'
-                            : 'text-white/70 hover:text-white hover:bg-white/5'
+                            ? 'bg-[#EDE4FF] text-[#302044]'
+                            : 'text-[#E4D7FF]/80 hover:text-white hover:bg-white/10'
                         }`}
                       >
                         <span className="font-mono-tabular mr-1 opacity-75">
@@ -339,7 +339,7 @@ export default function WelcomePage() {
                   className="p-5 sm:p-6 space-y-5 flex-1 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
-                    <div className="text-xs font-mono-tabular text-white/65">
+                    <div className="text-xs font-mono-tabular text-[#E4D7FF]/75">
                       {activeWorkbench.telemetryLine}
                     </div>
                     <h2 className="text-lg sm:text-xl font-bold text-white leading-snug">
@@ -353,37 +353,37 @@ export default function WelcomePage() {
                   {/* Interactive Technical Schematic / Trace Diagram */}
                   <div className="space-y-1.5">
                     <ScenarioDiagram careerId={activeWorkbench.careerId} />
-                    <p className="text-[11px] font-mono-tabular text-white/55">
+                    <p className="text-[11px] font-mono-tabular text-[#E4D7FF]/65">
                       {activeWorkbench.artifactCaption}
                     </p>
                   </div>
 
                   {/* Predefined Rubric Criteria Preview Table */}
-                  <div className="border-t border-white/12 pt-4 space-y-2.5">
+                  <div className="border-t border-white/16 pt-4 space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-semibold text-white/90">
+                      <span className="font-semibold text-white/95">
                         What This Trial Measures (Predefined Rubric)
                       </span>
-                      <span className="font-mono-tabular text-[#14B8A6]">
+                      <span className="font-mono-tabular text-[#EDE4FF]">
                         Weighted 0–100 Score
                       </span>
                     </div>
 
-                    <div className="divide-y divide-white/10 border-t border-b border-white/10 text-xs">
+                    <div className="divide-y divide-white/12 border-t border-b border-white/12 text-xs">
                       {activeWorkbench.rubricPreview.map((row) => (
                         <div
                           key={row.criterion}
                           className="py-2 flex items-start justify-between gap-4"
                         >
                           <div className="space-y-0.5">
-                            <div className="font-medium text-white/90">
+                            <div className="font-medium text-white/95">
                               {row.criterion}
                             </div>
-                            <div className="text-white/60 text-[11px]">
+                            <div className="text-[#E4D7FF]/75 text-[11px]">
                               {row.targetSignal}
                             </div>
                           </div>
-                          <span className="font-mono-tabular text-[#14B8A6] font-semibold shrink-0">
+                          <span className="font-mono-tabular text-[#EDE4FF] font-semibold shrink-0">
                             {row.weight}
                           </span>
                         </div>
@@ -394,8 +394,8 @@ export default function WelcomePage() {
               </AnimatePresence>
 
               {/* Workbench Action Footer */}
-              <div className="border-t border-white/12 px-5 sm:px-6 py-4 bg-[#090F1A] flex flex-wrap items-center justify-between gap-4">
-                <div className="text-xs text-white/70">
+              <div className="border-t border-white/16 px-5 sm:px-6 py-4 bg-[#170C29] flex flex-wrap items-center justify-between gap-4">
+                <div className="text-xs text-[#E4D7FF]/80">
                   <span>Direct Entry · </span>
                   <span className="text-white font-medium">
                     {activeCareerDef.name} Trial
@@ -404,13 +404,13 @@ export default function WelcomePage() {
                 <div className="flex items-center gap-4">
                   <Link
                     href={`/lab/${activeCareerDef.simulationId}`}
-                    className="text-xs font-mono-tabular text-white/75 hover:text-white underline underline-offset-4 whitespace-nowrap shrink-0"
+                    className="text-xs font-mono-tabular text-[#E4D7FF] hover:text-white underline underline-offset-4 whitespace-nowrap shrink-0"
                   >
                     Full Simulation Lab
                   </Link>
                   <Link
                     href={`/crossroads/${activeCareerDef.trialId}`}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#14B8A6] text-[#0E1726] text-xs font-bold hover:bg-[#14B8A6]/90 transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-[#EDE4FF] text-[#302044] text-xs font-bold hover:bg-white transition-colors whitespace-nowrap shrink-0"
                   >
                     <span>Launch This 5-Min Trial</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -423,29 +423,29 @@ export default function WelcomePage() {
       </section>
 
       {/* SECTION 2: THE RUTA READINESS LOOP — INTERACTIVE ARCHITECTURAL BLUEPRINT */}
-      <section className="border-b border-[#151A23]/15 bg-white">
+      <section className="border-b border-[#302044]/15 bg-white">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24 space-y-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#151A23]/12 pb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#302044]/12 pb-8">
             <div className="lg:col-span-7 space-y-3">
-              <p className="font-mono-tabular text-xs font-semibold text-[#0F766E]">
+              <p className="font-mono-tabular text-xs font-semibold text-[#673AB7]">
                 SYSTEM ARCHITECTURE · CLOSED-LOOP COMPETENCY ENGINE
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#151A23] text-balance">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#302044] text-balance">
                 How Ruta turns a 5-minute diagnostic into{' '}
-                <span className="font-serif-editorial italic font-semibold">
+                <span className="font-serif-editorial italic font-semibold text-[#673AB7]">
                   verifiable career readiness.
                 </span>
               </h2>
             </div>
-            <p className="lg:col-span-5 text-sm text-[#151A23]/75 leading-relaxed">
+            <p className="lg:col-span-5 text-sm text-[#302044]/75 leading-relaxed">
               Every action in Ruta AI feeds a deterministic evidence ledger. AI assists with structured qualitative feedback, while application logic owns your scores, skill gap priority, and roadmap progression.
             </p>
           </div>
 
           {/* 3-Chapter Interactive Editorial Ledger */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#151A23]/15 bg-[#F4F2ED]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#302044]/15 bg-[#F7F3FF]">
             {/* Left 5 Columns: Chapter Selector Rail */}
-            <div className="lg:col-span-5 divide-y divide-[#151A23]/15 border-b lg:border-b-0 lg:border-r border-[#151A23]/15">
+            <div className="lg:col-span-5 divide-y divide-[#302044]/15 border-b lg:border-b-0 lg:border-r border-[#302044]/15">
               {LOOP_STAGES.map((item, idx) => {
                 const active = activeLoopIndex === idx;
                 return (
@@ -455,12 +455,12 @@ export default function WelcomePage() {
                     onClick={() => setActiveLoopIndex(idx)}
                     className={`w-full text-left p-6 sm:p-8 transition-colors cursor-pointer flex flex-col justify-between gap-3 ${
                       active
-                        ? 'bg-[#151A23] text-[#F4F2ED]'
-                        : 'bg-[#F4F2ED] text-[#151A23] hover:bg-[#EAE6DF]'
+                        ? 'bg-[#4B238B] text-white'
+                        : 'bg-[#F7F3FF] text-[#302044] hover:bg-[#EDE4FF]'
                     }`}
                   >
                     <div className="flex items-center justify-between text-xs font-mono-tabular">
-                      <span className={active ? 'text-[#14B8A6]' : 'text-[#0F766E]'}>
+                      <span className={active ? 'text-[#EDE4FF]' : 'text-[#673AB7]'}>
                         PHASE {item.index} · {item.stage.toUpperCase()}
                       </span>
                       <span>{active ? 'Selected' : 'Inspect →'}</span>
@@ -476,33 +476,33 @@ export default function WelcomePage() {
             {/* Right 7 Columns: Active Chapter Specification & Formula Proof */}
             <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 bg-white flex flex-col justify-between space-y-8">
               <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#151A23]/12 pb-4">
-                  <span className="font-mono-tabular text-xs font-semibold text-[#0F766E]">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#302044]/12 pb-4">
+                  <span className="font-mono-tabular text-xs font-semibold text-[#673AB7]">
                     PHASE {LOOP_STAGES[activeLoopIndex].index} SPECIFICATION
                   </span>
-                  <span className="font-mono-tabular text-xs text-[#151A23]/60">
+                  <span className="font-mono-tabular text-xs text-[#302044]/60">
                     Experience → Measure → Diagnose → Prioritise → Build → Retest
                   </span>
                 </div>
 
-                <h3 className="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#151A23] leading-snug">
+                <h3 className="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#302044] leading-snug">
                   {LOOP_STAGES[activeLoopIndex].title}
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
                   <div className="space-y-2">
-                    <div className="text-xs font-mono-tabular font-semibold text-[#151A23]/60">
+                    <div className="text-xs font-mono-tabular font-semibold text-[#302044]/60">
                       HOW IT OPERATES
                     </div>
-                    <p className="text-sm text-[#151A23]/85 leading-relaxed">
+                    <p className="text-sm text-[#302044]/85 leading-relaxed">
                       {LOOP_STAGES[activeLoopIndex].mechanism}
                     </p>
                   </div>
                   <div className="space-y-2">
-                    <div className="text-xs font-mono-tabular font-semibold text-[#0F766E]">
+                    <div className="text-xs font-mono-tabular font-semibold text-[#673AB7]">
                       DETERMINISTIC ARTIFACT PRODUCED
                     </div>
-                    <p className="text-sm text-[#151A23]/85 leading-relaxed">
+                    <p className="text-sm text-[#302044]/85 leading-relaxed">
                       {LOOP_STAGES[activeLoopIndex].output}
                     </p>
                   </div>
@@ -510,9 +510,9 @@ export default function WelcomePage() {
               </div>
 
               {/* Mathematical & Architectural Transparency Bar */}
-              <div className="border-t border-[#151A23]/12 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="border-t border-[#302044]/12 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="text-xs font-mono-tabular text-[#151A23]/65">
+                  <div className="text-xs font-mono-tabular text-[#302044]/65">
                     {activeLoopIndex === 0 &&
                       'Formula: Weighted Score = Σ((criterion_score_0_to_4 / 4) × criterion_weight) × 100'}
                     {activeLoopIndex === 1 &&
@@ -524,7 +524,7 @@ export default function WelcomePage() {
 
                 <Link
                   href={LOOP_STAGES[activeLoopIndex].routeHref}
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#151A23] text-[#F4F2ED] text-xs font-semibold hover:bg-[#243449] transition-colors whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#673AB7] text-white text-xs font-semibold hover:bg-[#4B238B] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>{LOOP_STAGES[activeLoopIndex].routeLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -536,20 +536,20 @@ export default function WelcomePage() {
       </section>
 
       {/* SECTION 3: THREE DEEPLY DESIGNED CAREER DOSSIERS (EDITORIAL INDEX) */}
-      <section className="border-b border-[#151A23]/15 bg-[#F4F2ED]">
+      <section className="border-b border-[#302044]/15 bg-[#F7F3FF]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24 space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#151A23]/15 pb-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#302044]/15 pb-8">
             <div className="space-y-2 max-w-2xl">
-              <p className="font-mono-tabular text-xs font-semibold text-[#0F766E]">
+              <p className="font-mono-tabular text-xs font-semibold text-[#673AB7]">
                 CURATED DISCIPLINE INDEX · DEPTH OVER SUPERFICIAL BREADTH
               </p>
-              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#151A23]">
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#302044]">
                 Three Engineering &amp; Analytics Tracks, Built End-to-End
               </h2>
             </div>
             <Link
               href="/crossroads"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F766E] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#673AB7] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
             >
               <span>Compare All Tracks in Career Crossroads</span>
               <ArrowRight className="w-4 h-4" />
@@ -557,7 +557,7 @@ export default function WelcomePage() {
           </div>
 
           {/* Architectural Editorial Rows instead of 3 generic cards */}
-          <div className="divide-y divide-[#151A23]/15 border-t border-b border-[#151A23]/15">
+          <div className="divide-y divide-[#302044]/15 border-t border-b border-[#302044]/15">
             {WORKBENCH_TRACKS.map((track) => {
               const career = CAREERS[track.careerId];
               return (
@@ -567,13 +567,13 @@ export default function WelcomePage() {
                 >
                   {/* Column 1–3: Editorial Number & Track Identity */}
                   <div className="lg:col-span-3 space-y-2">
-                    <div className="font-mono-tabular text-xs font-semibold text-[#0F766E]">
+                    <div className="font-mono-tabular text-xs font-semibold text-[#673AB7]">
                       TRACK {track.code} · {career.shortLabel.toUpperCase()}
                     </div>
-                    <h3 className="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#151A23]">
+                    <h3 className="font-serif-editorial text-2xl sm:text-3xl font-semibold text-[#302044]">
                       {career.name}
                     </h3>
-                    <p className="text-xs text-[#151A23]/70 leading-relaxed pt-1">
+                    <p className="text-xs text-[#302044]/70 leading-relaxed pt-1">
                       {career.tagline}
                     </p>
                   </div>
@@ -581,27 +581,27 @@ export default function WelcomePage() {
                   {/* Column 4–8: Concrete Diagnostic & Project Breakdown */}
                   <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <div className="text-xs font-mono-tabular font-semibold text-[#151A23]/60">
+                      <div className="text-xs font-mono-tabular font-semibold text-[#302044]/60">
                         DIAGNOSTIC SCENARIO
                       </div>
-                      <p className="text-sm font-semibold text-[#151A23]">
+                      <p className="text-sm font-semibold text-[#302044]">
                         {track.scenarioTitle}
                       </p>
-                      <p className="text-xs text-[#151A23]/75 leading-relaxed">
+                      <p className="text-xs text-[#302044]/75 leading-relaxed">
                         {career.summary}
                       </p>
                     </div>
 
                     <div className="space-y-2">
-                      <div className="text-xs font-mono-tabular font-semibold text-[#151A23]/60">
+                      <div className="text-xs font-mono-tabular font-semibold text-[#302044]/60">
                         SIGNALS MEASURED &amp; PROJECT STUDIO
                       </div>
-                      <ul className="space-y-1 text-xs text-[#151A23]/80">
+                      <ul className="space-y-1 text-xs text-[#302044]/80">
                         {career.signalsMeasured.map((sig) => (
                           <li key={sig}>· {sig}</li>
                         ))}
                       </ul>
-                      <p className="text-xs font-mono-tabular text-[#0F766E] pt-1">
+                      <p className="text-xs font-mono-tabular text-[#673AB7] pt-1">
                         Studio Build: {track.projectCounterpart}
                       </p>
                     </div>
@@ -611,17 +611,17 @@ export default function WelcomePage() {
                   <div className="lg:col-span-3 flex flex-col sm:flex-row lg:flex-col items-stretch justify-end gap-3">
                     <Link
                       href={`/crossroads/${career.trialId}`}
-                      className="inline-flex items-center justify-between px-5 py-3.5 bg-[#151A23] text-[#F4F2ED] text-xs font-semibold hover:bg-[#243449] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-between px-5 py-3.5 bg-[#673AB7] text-white text-xs font-semibold hover:bg-[#4B238B] transition-colors whitespace-nowrap"
                     >
                       <span>Start 5–8 Min Career Trial</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                     <Link
                       href={`/lab/${career.simulationId}`}
-                      className="inline-flex items-center justify-between px-5 py-3 border border-[#151A23]/25 bg-white text-[#151A23] text-xs font-semibold hover:border-[#151A23] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-between px-5 py-3 border border-[#302044]/25 bg-white text-[#302044] text-xs font-semibold hover:border-[#673AB7] transition-colors whitespace-nowrap"
                     >
                       <span>Open Technical Lab Directly</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-[#0F766E]" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#673AB7]" />
                     </Link>
                   </div>
                 </article>
@@ -632,19 +632,19 @@ export default function WelcomePage() {
       </section>
 
       {/* SECTION 4: PROVENANCE & HONESTY MANIFESTO FOOTER CTA */}
-      <section className="bg-[#0E1726] text-white">
+      <section className="bg-[#4B238B] text-white">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-8 space-y-4">
-            <p className="font-mono-tabular text-xs font-semibold text-[#14B8A6]">
+            <p className="font-mono-tabular text-xs font-semibold text-[#EDE4FF]">
               EVIDENCE PROVENANCE CONTRACT · NO FABRICATED CREDENTIALS
             </p>
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white text-balance">
               Ready to replace guesswork with{' '}
-              <span className="font-serif-editorial italic font-normal text-[#D8F3EA]">
+              <span className="font-serif-editorial italic font-normal text-[#EDE4FF]">
                 demonstrated engineering &amp; analytical evidence?
               </span>
             </h2>
-            <p className="text-sm text-white/75 max-w-2xl leading-relaxed">
+            <p className="text-sm text-[#E4D7FF] max-w-2xl leading-relaxed">
               Configure your weekly hours, budget tier ($0 supported), and available equipment in 60 seconds—or jump straight into a career trial to see how you reason under realistic constraints.
             </p>
           </div>
@@ -652,17 +652,17 @@ export default function WelcomePage() {
           <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3.5 justify-end">
             <Link
               href="/onboarding"
-              className="inline-flex items-center justify-between px-6 py-4 bg-[#14B8A6] text-[#0E1726] text-sm font-bold hover:bg-[#14B8A6]/90 transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-between px-6 py-4 bg-white text-[#302044] text-sm font-bold hover:bg-[#EDE4FF] transition-colors whitespace-nowrap"
             >
               <span>Configure Constraints &amp; Start</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/crossroads"
-              className="inline-flex items-center justify-between px-6 py-4 border border-white/20 text-white text-sm font-semibold hover:bg-white/10 transition-colors whitespace-nowrap"
+              className="inline-flex items-center justify-between px-6 py-4 border border-white/25 text-white text-sm font-semibold hover:bg-white/10 transition-colors whitespace-nowrap"
             >
               <span>Explore Career Crossroads First</span>
-              <ArrowUpRight className="w-4 h-4 text-[#14B8A6]" />
+              <ArrowUpRight className="w-4 h-4 text-[#EDE4FF]" />
             </Link>
           </div>
         </div>
