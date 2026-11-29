@@ -1,5 +1,7 @@
 # Ruta AI
 
+https://ruta-ai-master.ai.studio
+
 **Find your direction. Prove your potential.**  
 *Don't just plan your career. Experience it.*
 
